@@ -8823,7 +8823,7 @@ function registerExtLevels() {
 // kept on the device, so the code is needed once; the files are kept encrypted in a cache of their own, which outlives
 // updates of the game. They are unpacked in memory: scripts run from their text, everything else goes out through
 // window.MimoExt.pack ({ url, text, script }), so no request of the content ever leaves the page.
-const GIFT_V = '1738574bc455';   // the version of extra/ this build belongs to (tools/build.mjs)
+const GIFT_V = 'deaa1dd20a7f';   // the version of extra/ this build belongs to (tools/build.mjs)
 const GIFT_DIR = 'extra/', GIFT_CACHE = 'gift-v1', GIFT_KEY = DEV ? 'mimo-gift-dev' : 'mimo-gift';
 const GIFT_STALL = 20000;   // ms without a single byte, then the download counts as broken off
 const GIFT_SLICE = 12;      // ms of running scripts before the page may draw again
