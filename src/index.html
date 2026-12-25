@@ -1,4 +1,11 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+#mimoAction{position:absolute;z-index:3;top:calc(14px + var(--sa-t));right:calc(14px + var(--sa-r));min-height:43px;display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid #fff9;border-radius:22px;background:#213e3ef2;color:#fffdf1;box-shadow:0 2px 6px #11313235;font:700 14px/1.2 var(--font-body);cursor:pointer;touch-action:manipulation}
+#mimoAction[hidden],.stage:has(.overlay:not([hidden])) #mimoAction{display:none}
+#mimoAction:hover{background:#216151}
+#mimoAction:focus-visible{outline:3px solid #ffcf65;outline-offset:2px}
+#mimoAction kbd{border:1px solid #fff8;border-radius:5px;font:700 12px/1.3 var(--font-body);padding:1px 5px}
+@media (max-height:540px), (pointer:coarse){#mimoAction{top:calc(52px + var(--sa-t));font-size:13px}}
+</style></head><body>
 <title>Mimo hüpft</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
 <style>
@@ -78,6 +85,15 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size
 .hud-title .game-name{font-family:var(--font-display);font-weight:600;font-size:22px;letter-spacing:.01em}
 .hud-title .lvl{color:var(--muted);font-weight:600;white-space:nowrap}
 .hud-stats{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+/* short level names: always one row, so the picture never moves down when the numbers get longer (second try, ten minutes) */
+@media (min-width:760px){
+  .hud.one-row{flex-wrap:nowrap;gap:6px}
+  .hud.one-row .hud-title{gap:6px}
+  .hud.one-row .game-name{white-space:nowrap}
+  .hud.one-row .lvl{overflow:hidden;text-overflow:ellipsis}
+  .hud.one-row .hud-stats{flex:none;flex-wrap:nowrap;gap:5px}
+  .hud.one-row .chip{padding-inline:9px}
+}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}
 .chip .ico{color:var(--star)}
 .chip.muted{color:var(--muted);font-weight:600}
@@ -255,6 +271,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size
 .cine-say{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);width:max-content;max-width:min(560px,86%);background:var(--card);color:var(--fg);border-radius:18px;padding:16px 18px 12px;box-shadow:0 8px 24px rgba(31,28,43,.22);font-family:var(--font-body);font-weight:700;font-size:clamp(14px,2.3vw,19px);line-height:1.35;text-align:left;animation:sayIn .22s ease-out}
 .cine-say b{position:absolute;top:-11px;left:14px;background:var(--mimo-lav);color:var(--mimo-ink);border-radius:999px;padding:2px 11px;font-size:12px;letter-spacing:.04em}
 .cine-say.mimo b{background:var(--mimo-mint)}
+.cine-say.top{bottom:auto;top:15%}
 .cine-say .rest{visibility:hidden}
 .cine-say[hidden]{display:none}
 @keyframes sayIn{from{opacity:0;transform:translate(-50%,8px) scale(.96)}to{opacity:1;transform:translate(-50%,0)}}
@@ -265,6 +282,10 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size
 @keyframes titlePop{0%{opacity:0;transform:scale(1.5) rotate(-4deg)}12%{opacity:1;transform:scale(.94) rotate(1deg)}20%{transform:scale(1.03) rotate(0)}26%,80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.04)}}
 .cine-skip{position:absolute;right:calc(14px + var(--sa-r));bottom:3.2%;color:rgba(255,255,255,.72);font-size:12px;font-style:normal;font-weight:700;opacity:0;transition:opacity .4s}
 .cine.bars .cine-skip.on{opacity:1}
+body.panorama #hint,body.panorama .hud,body.panorama #stick,body.panorama #pad,body.panorama #tbtns,body.panorama #toast,body.panorama #cine{visibility:hidden;pointer-events:none}
+@media (min-height:541px){
+  body.panorama .stage{position:fixed;inset:0;margin:auto;z-index:5;width:min(100vw,166.6667vh);max-width:none;aspect-ratio:5/3;height:auto;max-height:100vh;border-radius:0;box-shadow:0 0 0 100vmax #100f1b}
+}
 @media (prefers-reduced-motion: reduce){.cine-title.on{animation-duration:2.4s;animation-name:titleFade}@keyframes titleFade{0%,100%{opacity:0}15%,80%{opacity:1}}.cine-say{animation:none}}
 .stick{position:absolute;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;border:2px solid color-mix(in srgb,var(--fg) 25%,transparent);background:color-mix(in srgb,var(--bg) 35%,transparent);pointer-events:none}
 .stick i{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:color-mix(in srgb,var(--accent) 70%,transparent)}
@@ -320,6 +341,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size
 .tile.wide svg{margin:0;width:28px;height:28px}
 .tile.wide .tw{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
 .tile.wide.alt{background:linear-gradient(120deg,color-mix(in srgb,var(--star) 22%,var(--bg)),color-mix(in srgb,var(--blush) 18%,var(--bg)))}
+.tile.wide.ext{background:linear-gradient(120deg,color-mix(in srgb,var(--star) 30%,var(--bg)),color-mix(in srgb,var(--mimo-mint) 26%,var(--bg)))}
 .toast{position:fixed;left:50%;top:calc(10px + var(--sa-t));transform:translate(-50%,-160%);z-index:30;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 18px;box-shadow:0 10px 30px rgba(40,30,60,.18);display:flex;flex-direction:column;gap:2px;max-width:min(92vw,380px);text-align:center;transition:transform .32s cubic-bezier(.2,.9,.3,1.2);pointer-events:none}
 .toast.show{transform:translate(-50%,0)}
 .toast b{font-family:var(--font-display);font-size:15px;font-weight:600}
@@ -444,6 +466,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
   .dash-pow{left:calc(12px + var(--sa-l));bottom:calc(12px + var(--sa-b))}
   .boss-bar{top:calc(46px + var(--sa-t))}
   .hint{position:absolute;z-index:3;left:50%;top:calc(46px + var(--sa-t));width:max-content;max-width:min(62vw,560px);padding:6px 14px;border-radius:14px;background:color-mix(in srgb,var(--card) 90%,transparent);box-shadow:0 4px 14px rgba(31,28,43,.14);font-size:13px;line-height:1.35;pointer-events:none;opacity:0;transform:translateX(-50%)}
+  body.mimoRace .hint{visibility:hidden}
   .hint.show{animation:hintShow 3.6s ease 1.2s both}
   .app:has(#dashHud:not([hidden])) .hint,.app:has(#runHud:not([hidden])) .hint,.app:has(#bossBar:not([hidden])) .hint{top:calc(118px + var(--sa-t))}
   .hint:empty{display:none}
@@ -588,6 +611,39 @@ input,textarea{-webkit-user-select:text;user-select:text}
   .shop-preview{width:132px;height:132px}
   .items{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
 }
+/* the parcel in the garden: a button over the drawn one, the card that asks for the code, the full screen where it opens */
+#btnGift{position:absolute;left:0;top:0;width:44px;height:44px;padding:0;border:0;border-radius:14px;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#btnGift:focus-visible{outline:3px solid var(--accent);outline-offset:2px;background:rgba(255,255,255,.18)}
+.overlay.news.gift{background:color-mix(in srgb,#B9A6E0 34%,transparent)}
+.overlay.news.gift .news-scene{background:#E9E2F7}
+.overlay.news.gift .news-scene canvas{cursor:default}
+.overlay.news.gift .news-body{background:var(--card)}
+.gift-code{width:100%;font:700 18px var(--font-body);padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--fg);text-transform:uppercase;letter-spacing:.08em;text-align:center}
+.gift-code::placeholder{color:var(--muted);opacity:1;letter-spacing:.02em;text-transform:none;font-weight:600}
+.gift-code:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.gift-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;visibility:hidden}
+.gift-bar.on{visibility:visible}
+.gift-bar i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#F2C14E,#F7DB8A);transform:translateX(-100%);transition:transform .25s ease}
+.news-body p.gift-msg{margin:0;min-height:2.7em;font-size:14px;line-height:1.35;font-weight:600;color:var(--muted)}
+.gift .news-body .actions{margin-top:0}
+.gift .card.news{transition:opacity .16s ease}
+.gift.gone .card.news{opacity:0}
+.gift .news-body .btn{min-height:44px}
+/* little room above the keyboard of a phone: only what is needed to type */
+.overlay.news.gift.up{padding-top:calc(var(--gift-top) + 6px);padding-bottom:calc(var(--gift-low) + 6px)}   /* over the keyboard of a phone */
+.gift.tight .card.news{display:block;max-width:560px}
+.gift.tight .news-scene,.gift.tight .news-lead,.gift.tight h2{display:none}
+.gift.tight .news-body{padding:10px 14px;gap:6px}
+.gift.tight .gift-msg{min-height:1.35em}
+.gift-show{position:fixed;inset:0;bottom:auto;height:var(--app-h,100%);z-index:45;overflow:hidden;touch-action:manipulation}
+.gift-show canvas.gift-stage{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gift-host{position:absolute;inset:0}
+.gift-light{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 52%,#FFFDF2 0,#FFF1C4 34%,#F8D58A 78%,#EFC06E 100%);transition:opacity .45s ease}
+.gift-light.on{opacity:1}
+.gift-light i{position:absolute;left:50%;top:52%;width:120px;height:120px;margin:-60px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,0) 70%)}
+@media (prefers-reduced-motion:no-preference){.gift-light.on i{animation:giftBreath 1.6s ease-in-out infinite}}
+@keyframes giftBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.9)}}
+#btnGarden em{min-width:5.6em;text-align:center}
 /* main menu: the garden party fills the screen; the title floats over the sky, a big play button and a slim
    navigation bar float over the lawn (the scene keeps the party between them, see menuSceneFit) */
 #ovMenu{--nav-h:62px;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;overflow:hidden;display:block}
@@ -621,6 +677,9 @@ input,textarea{-webkit-user-select:text;user-select:text}
 #ovMenu .tiles .tile svg{width:25px;height:25px;margin:0;padding:0;border-radius:0;background:none;color:color-mix(in srgb,var(--tc) 45%,var(--fg) 55%)}
 #ovMenu .tiles .tile b{font-size:11.5px;font-weight:800;line-height:1.1;white-space:nowrap}
 #ovMenu .tiles .tile small{display:none}
+/* the tile of an extension level looks like its neighbours here; its badge becomes the small wobbling one */
+#ovMenu .tiles .tile.ext{--tc:var(--mimo-mint);grid-column:auto;position:relative}#ovMenu .tiles .tile.ext svg{flex:none}#ovMenu .tiles .tile.ext .tw{flex:none;align-items:center}
+#ovMenu .tiles .tile.ext .badge{display:none}
 #btnLevels{--tc:var(--mimo-mint)!important}#btnWardrobe{--tc:var(--mimo-rose)!important}#btnAch{--tc:var(--mimo-sun)!important}#btnSettings{--tc:var(--mimo-lav)!important}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #ovMenu .menu-title h1{text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 20px rgba(0,0,0,.45)}}
 :root[data-theme="dark"] #ovMenu .menu-title h1{text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 20px rgba(0,0,0,.45)}
@@ -635,6 +694,13 @@ input,textarea{-webkit-user-select:text;user-select:text}
   #ovMenu .tiles .tile svg{width:30px;height:30px;margin-bottom:2px}
   #ovMenu .tiles .tile b{font-size:13px}
 }
+/* a fifth place in the bar: on a narrow screen every name gets the width it needs, and the little badge moves up to the icon */
+@media (max-width: 560px){
+  #ovMenu .tiles.five{grid-auto-columns:minmax(min-content,1fr);gap:0}
+  #ovMenu .tiles.five .tile{padding-inline:3px}
+  #ovMenu .tiles.five .tile b{font-size:11px;letter-spacing:-.01em}
+  #ovMenu .tiles.five .tile b .new-badge{position:absolute;margin:-40px 0 0 -14px}
+}
 /* sideways on a phone: the play button sits next to the bar, both at the bottom */
 @media (orientation: landscape) and (max-height: 540px){
   #ovMenu{--nav-h:52px}
@@ -646,6 +712,9 @@ input,textarea{-webkit-user-select:text;user-select:text}
   #ovMenu .cta-main{font-size:18px}#ovMenu .cta-sub{font-size:11.5px}
   #ovMenu .tiles{left:calc(12px + var(--sa-l));transform:none;width:min(380px,calc(100% - 290px - var(--sa-l) - var(--sa-r)))}
   #ovMenu .tiles .tile svg{width:21px;height:21px}#ovMenu .tiles .tile b{font-size:10.5px}
+  #ovMenu .tiles.five{width:min(420px,calc(100% - 290px - var(--sa-l) - var(--sa-r)));grid-auto-columns:minmax(min-content,1fr);gap:0}
+  #ovMenu .tiles.five .tile{padding-inline:4px}
+  #ovMenu .tiles.five .tile b .new-badge{position:absolute;margin:-26px 0 0 -12px}
 }
 </style>
 <script>
@@ -739,6 +808,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
         <p class="menu-tip">Psst: Tippe auf die Gäste im Garten.</p>
         <p class="menu-keys" id="menuKeys"><b>← →</b> laufen · <b>Leertaste</b> springen · <b>↓</b> durch Bretter · <b>E</b> piepen · <b>Esc</b> Pause</p>
       </div>
+      <button id="btnGift" type="button" aria-label="Verschlossenes Geschenk im Garten"></button>
     </div>
 
     <div class="overlay" id="ovLevels" hidden>
@@ -759,6 +829,8 @@ input,textarea{-webkit-user-select:text;user-select:text}
           <label class="row slider"><span>Effekt-Lautstärke</span><input type="range" id="volSfx" min="0" max="100" step="5"></label>
           <label class="row slider" id="rowRunOffset"><span>Kopfhörer-Ausgleich <small id="runOffsetTxt">Sternenbahn: Bild wartet auf den Ton</small></span><input type="range" id="runOffset" min="0" max="300" step="10"></label>
           <button class="row" id="btnAudioReset" type="button"><span>Ton neu starten <small id="audioDiag">falls kein Ton kommt</small></span><em>Start</em></button>
+          <h3 class="sec" id="secGarden" hidden>Hauptmenü</h3>
+          <button class="row" id="btnGarden" type="button" hidden><span>Garten <small>Jahreszeit im Hintergrund</small></span><em>Winter</em></button>
           <h3 class="sec" id="secScreen" hidden>Anzeige</h3>
           <button class="row off" id="btnFull" type="button" hidden><span>Vollbild <small>blendet die Leisten des Browsers aus</small></span><em>aus</em></button>
           <h3 class="sec" id="secTouch">Steuerung am Handy</h3>
@@ -772,7 +844,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
           <button class="row off" id="btnInv" type="button"><span>Unverwundbar <small>Dornen und Schnecken schubsen nur</small></span><em>aus</em></button>
           <h3 class="sec">Spaßmodi <span>Geheimcodes einfach im Spiel eintippen oder hier eingeben</span></h3>
           <div id="funList"></div>
-          <div class="code-row"><input id="codeInput" type="text" maxlength="12" placeholder="Geheimcode" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Geheimcode"><button class="btn" id="btnCode" type="button">Ausprobieren</button></div>
+          <div class="code-row"><input id="codeInput" type="text" maxlength="40" placeholder="Geheimcode" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Geheimcode"><button class="btn" id="btnCode" type="button">Ausprobieren</button></div>
           <p class="code-msg" id="codeMsg" aria-live="polite"></p>
           <h3 class="sec">Daten <span>alles liegt nur in diesem Browser</span></h3>
           <button class="row off" id="btnReset" type="button"><span>Fortschritt löschen <small>Level, Bestzeiten, Sterne und Kostüme</small></span><em>Löschen</em></button>
@@ -869,6 +941,18 @@ input,textarea{-webkit-user-select:text;user-select:text}
       </div>
     </div>
 
+    <div class="overlay" id="ovExt" hidden>
+      <div class="card">
+        <h2 id="extTitle">Bonuslevel</h2>
+        <p id="extText"></p>
+        <div class="actions">
+          <button class="btn" id="btnExtBack" type="button">Zurück</button>
+          <button class="btn" id="btnExtFresh" type="button">Von vorn</button>
+          <button class="btn primary" id="btnExtResume" type="button">Weiter</button>
+        </div>
+      </div>
+    </div>
+
     <div class="overlay" id="ovEnd" hidden>
       <div class="card">
         <h2>Mimo ist oben angekommen</h2>
@@ -922,8 +1006,23 @@ input,textarea{-webkit-user-select:text;user-select:text}
         </div>
       </div>
     </div>
+
+    <div class="overlay news gift" id="ovGift" hidden role="dialog" aria-modal="true" aria-labelledby="giftTitle" aria-describedby="giftLead">
+      <form class="card news" id="giftCard" tabindex="-1" novalidate>
+        <div class="news-scene"><canvas id="giftScene" width="400" height="200" aria-hidden="true"></canvas></div>
+        <div class="news-body">
+          <h2 id="giftTitle">Ein Geschenk!</h2>
+          <p class="news-lead" id="giftLead">Es ist fest verschlossen. Kennst du den Code?</p>
+          <input class="gift-code" id="giftCode" type="text" maxlength="40" placeholder="Code eingeben" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-label="Code für das Geschenk" aria-describedby="giftMsg">
+          <div class="gift-bar" id="giftBar" role="progressbar" aria-label="Das Geschenk wird geöffnet" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+          <p class="gift-msg" id="giftMsg" aria-live="polite"></p>
+          <div class="actions"><button class="btn" id="btnGiftClose" type="button">Schließen</button><button class="btn primary" id="btnGiftOpen" type="submit">Öffnen</button></div>
+        </div>
+      </form>
+    </div>
   </div>
 
+  <div class="gift-show" id="giftShow" hidden><canvas class="gift-stage" id="giftStage" aria-hidden="true"></canvas><div class="gift-host" id="giftHost"></div><div class="gift-light" id="giftLight"><i></i></div></div>
   <p class="hint" id="hint"></p>
   <div class="rotate-hint" id="rotateHint" hidden role="dialog" aria-modal="true" aria-labelledby="rotateTitle">
     <div class="card">
@@ -1810,6 +1909,17 @@ const LEVELS = [
 const worldEnd = (w) => LEVELS.reduce((last, l, i) => (!l.night && !l.bonus && (l.world || 1) === w ? i : last), -1);
 // bump when levels are rebuilt: times, medals, ghosts and stars of the old levels no longer fit and are cleared
 const LEVELS_VERSION = 3;
+// Level extensions: a level with its own scenery, scenes and mechanics, kept outside this page.
+// It lives outside LEVELS in a slot from EXT_BASE on, so unlocks, the daily run, the leaderboard and the medals
+// of the main levels never move. Its hooks are window.MimoExt[def.ext]; EXT holds them while such a level runs.
+const EXT_DIRS = [];   // the dev server fills in the folders it finds (tools/levels-lib.mjs)
+const EXT_BASE = 1000;
+const EXT_LEVELS = {};
+let EXT = null;
+const isExtSlot = (i) => i >= EXT_BASE;
+const levelDef = (i) => (isExtSlot(i) ? EXT_LEVELS[i] : LEVELS[i]);
+const levelLabel = (i) => (isExtSlot(i) ? levelDef(i).name : 'Level ' + (i + 1) + ' · ' + LEVELS[i].name);
+const medalsOf = (i) => MEDALS[i] || (isExtSlot(i) && levelDef(i) && levelDef(i).medals) || [0, 0, 0];
 
 const EMPTY = 0, SOLID = 1, ONEWAY = 2, THORN_UP = 3, THORN_DOWN = 4, TOG_A = 5, TOG_B = 6, CRUMBLE = 7, LOCK = 8, WIND_R = 9, WIND_L = 10, UPDRAFT = 11, ICE = 12, TTHORN = 13, GLOW = 14;
 const GLOW_RADIUS = 4.5;
@@ -1910,7 +2020,7 @@ function applyWorldPalette() {
   // worlds 2 and 3 take their colours from CSS tokens (--w2-sky-top ...), a world module gives them in JS
   if (def.tokens) for (const k of WORLD_KEYS) W[k] = P[def.tokens + k[0].toUpperCase() + k.slice(1)];
   if (pal) Object.assign(W, pal[theme]);
-  const n = G.L && G.L.night ? 1 : nightness() * (def.nightBlend == null ? 1 : def.nightBlend);
+  const n = G.L && G.L.night ? 1 : G.L && G.L.ext ? 0 : nightness() * (def.nightBlend == null ? 1 : def.nightBlend);
   W.night = n;
   // the sky goes towards these colours at night; a world may bring its own night colours
   const nt = { ...P, ...(pal && pal.night && pal.night[theme]) };
@@ -1989,6 +2099,28 @@ function cleanDash(x) {
   const days = {}; if (x.days && typeof x.days === 'object') Object.keys(x.days).map(Number).filter((k) => k > 0).sort((a, b) => b - a).slice(0, 120).forEach((k) => { days[k] = n(x.days[k], 1e7); });
   return { stars: n(x.stars, 10), score: n(x.score, 1e7), medal: ['gold', 'silver', 'bronze'].includes(x.medal) ? x.medal : null, endless: e, quests, qDone: n(x.qDone, 1e5), dust: n(x.dust, 1e8), up, ghost, dailyRun: dr, days };
 }
+// Extension levels: per extension id a version, the suspended run (last flag, clock, ghost so far, stars) and free data
+const EXT_DATA_MAX = 20000, EXT_REC_MAX = 36000;
+// tile keys "x,y" of collected stars or secret stars in a suspended run (older saves have no secrets)
+const cleanKeys = (a) => Array.isArray(a) ? a.filter((k) => typeof k === 'string' && /^\d+,\d+$/.test(k)).slice(0, 200) : [];
+function cleanExtRun(r) {
+  if (!r || typeof r !== 'object' || !Array.isArray(r.rec)) return null;
+  const n = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v) || 0)));
+  return { cp: n(r.cp, 9999), time: Math.max(0, Math.min(36000, Number(r.time) || 0)), rec: r.rec.slice(0, EXT_REC_MAX).map((v) => Math.round(Number(v) || 0)),
+    stars: cleanKeys(r.stars), secrets: cleanKeys(r.secrets), place: typeof r.place === 'string' ? r.place.slice(0, 40) : '', at: n(r.at, 1e14) };
+}
+function cleanExt(x) {
+  const out = {};
+  if (!x || typeof x !== 'object') return out;
+  for (const id of Object.keys(x).slice(0, 8)) {
+    const e = x[id];
+    if (!/^[a-z][a-z0-9_-]{0,23}$/.test(id) || !e || typeof e !== 'object') continue;
+    let data = {};
+    try { const s = JSON.stringify(e.data && typeof e.data === 'object' ? e.data : {}); if (s.length <= EXT_DATA_MAX) data = JSON.parse(s); } catch (_) { data = {}; }
+    out[id] = { v: Number.isFinite(e.v) ? e.v : 0, run: cleanExtRun(e.run), data };
+  }
+  return out;
+}
 // Kinderzimmer record: null until it was opened once (the teaser shows until then); best time, most stars of how many
 function cleanRoom(r) {
   if (!r || typeof r !== 'object') return null;
@@ -1996,8 +2128,10 @@ function cleanRoom(r) {
   const best = Number(r.best);
   return { best: Number.isFinite(best) && best > 0 ? Math.round(best * 10) / 10 : null, stars: n(r.stars, 999), total: n(r.total, 999), secrets: n(r.secrets, 99) };
 }
+// the parcel in the garden: opened on this device, and which season the garden shows then
+const cleanGift = (g) => ({ open: !!(g && g.open === true), winter: !(g && g.winter === false) });
 function loadProgress() {
-  const empty = { levelsVersion: LEVELS_VERSION, touchHelp: 0, stickHelp: 0, touchMode: 'thumb', unlocked: 1, stars: {}, best: {}, music: true, sfx: true, owned: [], outfit: { ...DEFAULT_OUTFIT }, ghosts: {}, ghostOn: true, hidden: {}, assisted: {}, slow: false, invincible: false, zen: false, daily: null, musicVol: 0.8, sfxVol: 0.8, bonus: null, dash: null, runOffset: 0, dailyLog: {}, companion: true, sky: null, room: null, fun: {}, codes: [], ach: {}, stats: { deaths: 0, pieps: 0, scares: 0 }, bosses: {} };
+  const empty = { gift: cleanGift(null), levelsVersion: LEVELS_VERSION, touchHelp: 0, stickHelp: 0, touchMode: 'thumb', unlocked: 1, stars: {}, best: {}, music: true, sfx: true, owned: [], outfit: { ...DEFAULT_OUTFIT }, ghosts: {}, ghostOn: true, hidden: {}, assisted: {}, slow: false, invincible: false, zen: false, daily: null, musicVol: 0.8, sfxVol: 0.8, bonus: null, dash: null, runOffset: 0, dailyLog: {}, companion: true, sky: null, room: null, fun: {}, codes: [], ach: {}, stats: { deaths: 0, pieps: 0, scares: 0 }, bosses: {}, ext: {} };
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return empty;
@@ -2005,13 +2139,13 @@ function loadProgress() {
     if (d.levelsVersion !== LEVELS_VERSION) Object.assign(d, { levelsVersion: LEVELS_VERSION, unlocked: 1, stars: {}, best: {}, ghosts: {}, hidden: {}, assisted: {} });
     const outfit = { ...DEFAULT_OUTFIT, ...(d.outfit || {}) };
     for (const k of Object.keys(outfit)) if (!COSTUMES.some((c) => c.id === outfit[k])) outfit[k] = DEFAULT_OUTFIT[k];
-    return { levelsVersion: LEVELS_VERSION, touchHelp: Math.max(0, Math.min(9, d.touchHelp | 0)), stickHelp: Math.max(0, Math.min(9, d.stickHelp | 0)), touchMode: d.touchMode === 'buttons' ? 'buttons' : 'thumb', unlocked: Math.min(LEVELS.length, Math.max(1, d.unlocked | 0)), stars: d.stars || {}, best: d.best || {}, music: d.music !== false, sfx: d.sfx !== false,
+    return { gift: cleanGift(d.gift), levelsVersion: LEVELS_VERSION, touchHelp: Math.max(0, Math.min(9, d.touchHelp | 0)), stickHelp: Math.max(0, Math.min(9, d.stickHelp | 0)), touchMode: d.touchMode === 'buttons' ? 'buttons' : 'thumb', unlocked: Math.min(LEVELS.length, Math.max(1, d.unlocked | 0)), stars: d.stars || {}, best: d.best || {}, music: d.music !== false, sfx: d.sfx !== false,
       owned: Array.isArray(d.owned) ? d.owned.filter((id) => COSTUMES.some((c) => c.id === id)) : [], outfit, ghosts: d.ghosts || {}, ghostOn: d.ghostOn !== false,
       hidden: d.hidden || {}, assisted: d.assisted || {}, slow: !!d.slow, invincible: !!d.invincible, zen: !!d.zen, daily: d.daily || null,
       musicVol: typeof d.musicVol === 'number' ? Math.max(0, Math.min(1, d.musicVol)) : 0.8, sfxVol: typeof d.sfxVol === 'number' ? Math.max(0, Math.min(1, d.sfxVol)) : 0.8, bonus: cleanBonus(d.bonus), dash: cleanDash(d.dash), runOffset: Math.max(0, Math.min(300, Number(d.runOffset) || 0)), dailyLog: d.dailyLog || {}, companion: d.companion !== false, sky: d.sky && typeof d.sky === 'object' ? d.sky : null, room: cleanRoom(d.room),
       fun: Object.fromEntries(FUN_IDS.map((k) => [k, !!(d.fun && d.fun[k])])), codes: Array.isArray(d.codes) ? d.codes.filter((k) => FUN_IDS.includes(k)) : [],
       ach: d.ach && typeof d.ach === 'object' ? d.ach : {}, stats: { deaths: (d.stats && d.stats.deaths) | 0, pieps: (d.stats && d.stats.pieps) | 0, scares: (d.stats && d.stats.scares) | 0 },
-      bosses: d.bosses && typeof d.bosses === 'object' ? d.bosses : {} };
+      bosses: d.bosses && typeof d.bosses === 'object' ? d.bosses : {}, ext: cleanExt(d.ext) };
   } catch (_) { return empty; }
 }
 let saveTimer = 0;
@@ -2050,7 +2184,7 @@ const starsSpent = () => COSTUMES.reduce((a, c) => a + (progress.owned.includes(
 const wallet = () => Math.max(0, starsTotal() - starsSpent());
 function medalFor(i, t) {
   if (t == null) return null;
-  const m = MEDALS[i] || [0, 0, 0];
+  const m = medalsOf(i);
   return t <= m[0] ? 'gold' : t <= m[1] ? 'silver' : t <= m[2] ? 'bronze' : null;
 }
 // the masterpieces of the wardrobe count gold without help only (like the gold achievement)
@@ -2096,7 +2230,7 @@ function audio() {
   try {
     if (!ac || ac.state === 'closed') {
       if (!AudioCtx) return null;
-      ac = new AudioCtx(); buildAudioGraph(ac);
+      ac = new AudioCtx({ latencyHint: 'balanced' }); buildAudioGraph(ac); // a slightly larger buffer: no crackling while the machine is busy
       ac.onstatechange = () => { if (typeof renderSoundBtn === 'function') renderSoundBtn(); };
     }
     if (ac.state !== 'running' && !document.hidden) ac.resume().catch(() => {});
@@ -2573,8 +2707,9 @@ function songForState() {
   if (G.mode === 'bonus') return 'starway';
   if (G.mode === 'dash') return 'run';
   if (G.mode === 'boss') return G.boss && G.boss.music ? G.boss.music : G.boss && G.boss.done ? worldSong(worldOf(G.bossW)) : 'none';
+  if (G.L && EXT && EXT.song) { const s = extCall('song'); if (s && Music.SONGS[s]) return s; }
   if (G.L) {
-    const lv = LEVELS[G.levelIndex], def = worldOf(G.L.world);
+    const lv = levelDef(G.levelIndex), def = worldOf(G.L.world);
     // a world may choose per level (song(levelDef, L) -> id), otherwise the night path, the chase and the world song
     if (typeof def.song === 'function') { const s = def.song(lv, G.L); if (s && Music.SONGS[s]) return s; }
     return lv && lv.night ? 'night' : G.L.chase ? 'chase' : worldSong(def);
@@ -2660,7 +2795,8 @@ btnUnlock.addEventListener('click', () => {
 });
 
 // ---------- Input ----------
-const input = { left: false, right: false, up: false, down: false, dive: false, dropT: 0, ax: 0, ay: 0, jumpHeld: false, jumpQueued: false, actions: [] };
+// skip: Enter or a tap during an extension cutscene (read and cleared by the extension)
+const input = { left: false, right: false, up: false, down: false, dive: false, dropT: 0, ax: 0, ay: 0, jumpHeld: false, jumpQueued: false, actions: [], skip: false };
 // Sternenbahn Abenteuer: each key press or swipe is one action (lane left or right, jump, slide)
 const RUN_KEYS = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'jump', KeyW: 'jump', Space: 'jump', ArrowDown: 'down', KeyS: 'down' };
 function runAction(a) { if (input.actions.length < 6) input.actions.push(a); if (a === 'jump') input.jumpQueued = true; }
@@ -2674,13 +2810,14 @@ function setKey(name, down) {
     input.jumpHeld = down;
   } else input[name] = down;
 }
-function releaseAll() { input.left = input.right = input.up = input.down = input.dive = false; input.dropT = 0; input.ax = input.ay = 0; input.actions.length = 0; setKey('jump', false); touches.clear(); if (pad.id !== null) padEnd(); }
+function releaseAll() { input.left = input.right = input.up = input.down = input.dive = false; input.dropT = 0; input.ax = input.ay = 0; input.actions.length = 0; input.skip = false; setKey('jump', false); touches.clear(); if (pad.id !== null) padEnd(); }
 window.addEventListener('keydown', (e) => {
-  if (e.code === 'Escape' || e.code === 'KeyP') { if (G.overlay === 'shop' || G.overlay === 'levels' || G.overlay === 'settings' || G.overlay === 'board' || G.overlay === 'ach' || G.overlay === 'run') { overlayBack(); e.preventDefault(); return; } if (inGame() && (!G.overlay || G.overlay === 'pause')) { togglePause(); e.preventDefault(); } return; }
-  if (DEV && (e.code === 'KeyN' || e.code === 'KeyB') && G.L && G.mode === 'level' && !G.overlay) { const n = LEVELS.length; startLevel((G.levelIndex + (e.code === 'KeyN' ? 1 : n - 1)) % n); e.preventDefault(); return; }
+  if (e.code === 'Escape' || e.code === 'KeyP') { if (G.overlay === 'shop' || G.overlay === 'levels' || G.overlay === 'settings' || G.overlay === 'board' || G.overlay === 'ach' || G.overlay === 'run' || G.overlay === 'ext') { overlayBack(); e.preventDefault(); return; } if (inGame() && (!G.overlay || G.overlay === 'pause')) { togglePause(); e.preventDefault(); } return; }
+  if (DEV && (e.code === 'KeyN' || e.code === 'KeyB') && G.L && G.mode === 'level' && !G.overlay && !isExtSlot(G.levelIndex)) { const n = LEVELS.length; startLevel((G.levelIndex + (e.code === 'KeyN' ? 1 : n - 1)) % n); e.preventDefault(); return; }
   if (e.code === 'KeyE' && inGame() && !G.overlay) { piep(); e.preventDefault(); return; }
   if (e.code === 'KeyR' && inGame() && !G.overlay) { if (G.mode === 'sky') restartSky(); else if (G.mode === 'bonus') restartRun(); else if (G.mode === 'dash') restartDash(); else restartLevel(); e.preventDefault(); return; }
-  if ((e.code === 'Enter' || e.code === 'Space') && G.overlay) { if (['menu', 'win', 'pause', 'end'].includes(G.overlay)) overlayPrimary(); e.preventDefault(); return; }
+  if ((e.code === 'Enter' || e.code === 'Space') && G.overlay) { if (['menu', 'win', 'pause', 'end', 'ext'].includes(G.overlay)) overlayPrimary(); e.preventDefault(); return; }
+  if (e.code === 'Enter' && G.state === 'cine' && G.L && EXT) { input.skip = true; e.preventDefault(); return; }
   if (G.mode === 'dash' && RUN_KEYS[e.code]) { if (!e.repeat) { runAction(RUN_KEYS[e.code]); audio(); } e.preventDefault(); return; }
   const k = (G.mode === 'sky' ? KEYMAP_SKY : KEYMAP)[e.code];
   if (!k) return;
@@ -2787,6 +2924,7 @@ stage.addEventListener('pointerdown', (e) => {
     audio(); try { stage.setPointerCapture(e.pointerId); } catch (_) {}
     return;
   }
+  if (G.state === 'cine' && EXT) input.skip = true;
   const r = stage.getBoundingClientRect(), leftHalf = e.clientX - r.left < r.width * 0.5;
   if (!leftHalf) touches.set(e.pointerId, 'jump');
   else if (buttonsMode()) touches.set(e.pointerId, buttonZone(e, r));
@@ -2837,6 +2975,8 @@ const G = {
   state: 'start', stateT: 0, time: 0, levelTime: 0, attempts: 1, switchOn: false, keyGot: false, keyAnim: 0,
   toggleAnim: 1, respawn: { x: 0, y: 0 }, ghost: new Set(), overlay: 'start', starsGot: 0,
   intro: 99, wipe: 99, freeze: 0, shake: 0, fireworkT: 0, newBest: false, rec: [], recT: 0, replay: null, medal: null, daily: false, touchHint: 0, replayT: 0, replayRec: null, mode: 'level', bonus: null, comp: null,
+  // set only by an extension level: camera goal {x, y, speed, zoom} in world units, current zoom, scripted keys in a cutscene
+  camGoal: null, camZoom: 1, puppet: null,
 };
 let VIEW_W = 640, VIEW_H = 384;
 readPalette();
@@ -2844,7 +2984,8 @@ readPalette();
 function parseLevel(def) {
   const rows = def.map, h = rows.length, w = Math.max(...rows.map((r) => r.length));
   const L = { w, h, tiles: [], stars: [], switches: [], checkpoints: [], mushrooms: [], crumbles: new Map(), key: null, door: null,
-    start: { x: 1, y: 1 }, movers: [], name: def.name, world: def.world || 1, needsKey: false, clouds: [], pollen: [], snails: [], tgroup: new Map(), hidden: null, chase: def.chase ? { x: -9 * T, speed: def.chase.speed, roll: 0 } : null, bodies: [] };
+    start: { x: 1, y: 1 }, movers: [], name: def.name, world: def.world || 1, needsKey: false, clouds: [], pollen: [], snails: [], tgroup: new Map(), hidden: null, chase: def.chase ? { x: -9 * T, speed: def.chase.speed, roll: 0 } : null, 
+    ext: def.ext || null, motion: !!def.motion, secrets: [], bodies: [] };
   const wd = worldOf(L.world), spawns = [];
   for (let y = 0; y < h; y++) {
     const row = new Uint8Array(w); L.tiles.push(row);
@@ -2870,7 +3011,7 @@ function parseLevel(def) {
         case 'P': L.start = { x, y }; break;
         case 'D': L.door = { x, y, open: 0 }; break;
         case '*': L.stars.push({ x, y, got: false, seed: L.stars.length }); break;
-        case 'h': L.hidden = { x, y, got: false }; break;
+        case 'h': L.hidden = { x, y, got: false }; L.secrets.push(L.hidden); break;
         case 'k': L.key = { x, y }; L.needsKey = true; break;
         case 's': L.switches.push({ x, y, touching: false, press: 0 }); break;
         case 'f': L.checkpoints.push({ x, y, active: false, wave: 0 }); break;
@@ -2882,6 +3023,11 @@ function parseLevel(def) {
   }
   for (let y = 0; y < h; y++) { let gi = 0, inRun = false; for (let x = 0; x < w; x++) { if (L.tiles[y][x] === TTHORN) { if (!inRun) { inRun = true; gi++; } L.tgroup.set(x + ',' + y, gi % 2 ? 0 : 0.5); } else inRun = false; } }
   L.movers = (def.movers || []).map((m) => ({ ...m, bx: m.x * T, by: m.y * T, x: m.x * T, y: m.y * T, w: m.w * T, prevY: m.y * T, dx: 0, dy: 0 }));
+  // an extension level may hide several secret stars; they are collected through L.secrets and drawn by drawItems
+  // the extension may add its own things to the map that was read (flags of its own go to the end, so stored runs stay valid)
+  const own = def.ext && extHooks(def);
+  if (own && own.shape) own.shape(L, def, extApi);
+  if (L.ext) { L.hidden = null; return L; }
   let s = 7 + w * 13;
   const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
   const n = Math.max(5, Math.round(w / 5));
@@ -2898,12 +3044,16 @@ function makePlayer(x, y) {
     sx: 1, sy: 1, carried: null, blink: 2 + Math.random() * 3, blinkT: 0, walkT: 0, prevBottom: y + 26, airT: 0, idleT: 0, trail: [], trailT: 0, mood: null, moodT: 0, yawned: false, onIce: false, inWind: 0, inUp: false };
 }
 
-function loadLevel(i, keepAttempts) {
-  leaveBoss(); stopRun(); stopSky(); stopDash();
+// opts.resume: an extension level continues its suspended run (last flag, clock, ghost so far, stars)
+function loadLevel(i, keepAttempts, opts) {
+  leaveBoss(); stopRun(); stopSky(); stopDash(); extLeave();
   G.mode = 'level'; G.bonus = null; hudTries.hidden = false; Rumble.level(0);
   G.levelIndex = i;
   if (LEVELS[i] && LEVELS[i].world === VOLC_WORLD) volcTriedMark();
-  G.L = parseLevel(LEVELS[i]);
+  const def = levelDef(i);
+  G.L = parseLevel(def);
+  EXT = def.ext ? extHooks(def) : null;
+  G.camGoal = null; G.camZoom = 1; G.puppet = null; input.skip = false;
   applyWorldPalette();
   const L = G.L;
   G.respawn = { x: L.start.x * T + (T - 22) / 2, y: (L.start.y + 1) * T - 26 };
@@ -2913,17 +3063,20 @@ function loadLevel(i, keepAttempts) {
   G.switchOn = false; G.keyGot = false; G.keyAnim = 0; G.toggleAnim = 1; G.ghost.clear();
   G.starsGot = 0; G.state = 'play'; G.stateT = 0; G.time = 0; G.levelTime = 0; G.clockOn = false;
   G.intro = 0; G.wipe = 0; G.freeze = 0; G.shake = 0; G.newBest = false; G.medal = null;
-  if (progress.zen) { L.stars = []; L.hidden = null; }
+  if (progress.zen) { L.stars = []; L.hidden = null; L.secrets = []; }
   G.touchHint = touchHelpStart();
   G.rec = []; G.recT = 0; G.replay = !progress.zen && progress.ghosts[i] && progress.ghosts[i].length >= 6 ? progress.ghosts[i] : null;
   if (G.replay && progress.ghostOn) floater(G.p.x + 11, G.p.y - 14, 'Geist läuft mit', P.toggleA);
   if (!keepAttempts) G.attempts = 1;
+  const resumed = EXT && opts && opts.resume && !progress.zen ? extResume(def) : false;
   snapCamera();
   updateHud();
   // a level without a hint shows an empty line, never the word "undefined"
-  hintEl.innerHTML = (isTouchDevice() && LEVELS[i].touchHint) || LEVELS[i].hint || '';
-  if (!keepAttempts && Math.random() < 0.45) bubble(pick(LEVELS[i].night ? LINES.night : worldOf(L.world).lines || LINES.world[L.world] || LINES.world[1]), 'player', 1.9, 'say', 0.9);
-  wcall('init', L, { reason: keepAttempts ? 'restart' : 'load', def: LEVELS[i], boss: false });
+  hintEl.innerHTML = (isTouchDevice() && def.touchHint) || def.hint || '';
+  if (!def.ext && !keepAttempts && Math.random() < 0.45) bubble(pick(def.night ? LINES.night : worldOf(L.world).lines || LINES.world[L.world] || LINES.world[1]), 'player', 1.9, 'say', 0.9);
+  wcall('init', L, { reason: keepAttempts ? 'restart' : 'load', def: def, boss: false });
+  if (EXT) { extCall('init', L, extApi, { reason: resumed ? 'resume' : keepAttempts ? 'restart' : 'load', def }); snapCamera(); }
+  if (EXT) extCall('settle', L);
   SFX.intro();
   Music.start(); Music.duck(false);
 }
@@ -2948,13 +3101,16 @@ function respawn() {
   updateHud();
   bubble(G.attempts % 5 === 0 ? pick(LINES.cheer) : pick(LINES.death), 'player', 1.8, 'say', 0.25);
   burst(p.x + p.w / 2, p.y + p.h / 2, 10, P.dust, 60);
+  if (EXT) { G.puppet = null; extCall('init', G.L, extApi, { reason: 'respawn', def: levelDef(G.levelIndex) }); }
 }
 
+const HUD_ONE_ROW = 13;   // level names up to this length share one row with the numbers (class one-row)
+function setHudLevel(name) { hudLevel.textContent = name; hudLevel.closest('.hud').classList.toggle('one-row', name.length <= HUD_ONE_ROW); }
 function updateHud() {
   $('hudStats').hidden = false;
-  if (G.mode === 'boss' && G.boss) { hudLevel.textContent = 'Endgegner · ' + G.boss.def.name; hudTime.hidden = progress.zen; chipStars.hidden = true; hudTries.hidden = false; hudTries.textContent = G.attempts === 1 ? 'Versuch 1' : 'Versuche ' + G.attempts; return; }
-  hudLevel.textContent = (G.daily ? 'Tageslauf · ' : progress.zen ? 'Zen · ' : '') + 'Level ' + (G.levelIndex + 1) + ' · ' + LEVELS[G.levelIndex].name;
-  hudTime.hidden = progress.zen; chipStars.hidden = progress.zen; hudTries.hidden = false;
+  if (G.mode === 'boss' && G.boss) { setHudLevel('Endgegner · ' + G.boss.def.name); hudTime.hidden = progress.zen; chipStars.hidden = true; hudTries.hidden = false; hudTries.textContent = G.attempts === 1 ? 'Versuch 1' : 'Versuche ' + G.attempts; return; }
+  setHudLevel((G.daily ? 'Tageslauf · ' : progress.zen ? 'Zen · ' : '') + levelLabel(G.levelIndex));
+  hudTime.hidden = progress.zen; chipStars.hidden = progress.zen || (!!G.L.ext && !G.L.stars.length); hudTries.hidden = false;
   hudStars.textContent = G.starsGot + '/' + G.L.stars.length;
   hudTries.textContent = G.attempts === 1 ? 'Versuch 1' : 'Versuche ' + G.attempts;
 }
@@ -2972,6 +3128,7 @@ function tileAt(tx, ty) {
   return L.tiles[ty][tx];
 }
 function isSolid(tx, ty) {
+  if(G.L.plinths && G.L.plinths.has(ty*G.L.w+tx)) return true;
   const t = tileAt(tx, ty);
   switch (t) {
     case SOLID: return true;
@@ -3008,7 +3165,17 @@ function dust(p, n) {
   const count = reduced() ? 1 : n;
   for (let i = 0; i < count; i++) G.particles.push({ x: p.x + Math.random() * p.w, y: p.y + p.h, vx: (Math.random() - 0.5) * 80, vy: -Math.random() * 40, life: 0, max: 0.35, r: 2 + Math.random() * 2, color: P.dust, grav: 0, rect: false, rot: 0 });
 }
-function floater(x, y, text, color) { G.floaters.push({ x, y, text, color, life: 0, max: 0.9 }); }
+function floater(x, y, text, color) { G.floaters.push({ x, y, text, color, life: 0, max: text.length > 4 ? 1.4 : 0.9 }); }
+// floating words get an outline against the picture behind them: dark around light colours, light around dark ones
+const FLOAT_INK = 'rgba(52,48,72,.82)', FLOAT_PAPER = 'rgba(255,255,255,.9)', floatEdges = new Map();
+function floatEdge(color) {
+  let e = floatEdges.get(color);
+  if (!e) {
+    const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(color), l = m ? (0.299 * parseInt(m[1], 16) + 0.587 * parseInt(m[2], 16) + 0.114 * parseInt(m[3], 16)) / 255 : 1;
+    e = l > 0.55 ? FLOAT_INK : FLOAT_PAPER; floatEdges.set(color, e);
+  }
+  return e;
+}
 function ring(x, y, color) { G.rings.push({ x, y, color, life: 0, max: 0.5 }); }
 function shake(amount) { if (!reduced()) G.shake = Math.max(G.shake, amount); }
 
@@ -3029,6 +3196,7 @@ function stepBodies() {
 }
 function updateMovers() {
   for (const m of G.L.movers) {
+    if (m.ext) continue; // extension bodies are moved by the extension, see extStep
     m.prevY = m.y; const px = m.x;
     const off = moverPos(m, G.time);
     if (m.axis === 'x') { m.x = m.bx + off; m.y = m.by; } else { m.y = m.by + off; m.x = m.bx; }
@@ -3044,6 +3212,7 @@ function hurt() {
 }
 function die() {
   if (G.state !== 'play') return;
+  if (EXT && extCall('stumble')) return;
   const p = G.p;
   G.state = 'dead'; G.stateT = 0; G.freeze = HITSTOP;
   burst(p.x + p.w / 2, p.y + p.h / 2, 22, P.mimo, 170, { grav: 700 });
@@ -3061,6 +3230,7 @@ function win() {
   SFX.door();
   const pos = mainPos(G.levelIndex);
   if (pos >= 0) progress.unlocked = Math.max(progress.unlocked, Math.min(MAIN.length, pos + 2));
+  if (EXT && !progress.zen) extRunClear();
   const t = Math.round(G.levelTime * 10) / 10;
   if (!progress.zen) {
     progress.stars[G.levelIndex] = Math.max(progress.stars[G.levelIndex] || 0, G.starsGot);
@@ -3072,12 +3242,12 @@ function win() {
     G.medal = medalFor(G.levelIndex, t);
     if (L.stars.length && G.starsGot === L.stars.length) unlock('allstars');
     if (G.medal === 'gold' && !assistOn()) unlock('gold');
-    if (worldOf(L.world).nohit && G.attempts === 1 && !LEVELS[G.levelIndex].night) unlock('nohit');
+    if (!EXT && worldOf(L.world).nohit && G.attempts === 1 && !levelDef(G.levelIndex).night) unlock('nohit');
     pushCloud();
     if (G.daily) { const d = progress.daily || {}; if (d.day !== dayIndex() || d.time == null || t < d.time) progress.daily = { day: dayIndex(), level: G.levelIndex, time: t, medal: G.medal, assist: assistOn() }; progress.dailyLog = { ...progress.dailyLog, [dayIndex()]: true };
       if (streak() >= 7 && !progress.owned.includes('a_lantern')) { progress.owned = [...progress.owned, 'a_lantern']; setTimeout(() => floater(G.p.x + 11, G.p.y - 30, 'Laterne freigeschaltet!', P.key), 400); } }
   }
-  unlock('first'); if (LEVELS[G.levelIndex].night) unlock('night');
+  unlock('first'); if (levelDef(G.levelIndex).night) unlock('night');
   saveProgress();
   announceMasters(mastersBefore);
 }
@@ -3098,7 +3268,93 @@ function toggleSwitch(sw) {
 }
 
 function setMood(kind, t) { const p = G.p; if (!p) return; p.mood = kind; p.moodT = t; }
+// Fixed-step pose state. It only reads the actor, never the input or collision state.
+const MimoMotion=(()=>{
+  const sat=x=>Math.min(1,Math.max(0,x)), lerp=(a,b,t)=>a+(b-a)*t;
+  function smooth(x){x=sat(x);return x*x*(3-2*x)}
+  const windowed=(t,a,b,r)=>smooth((t-a)/r)*smooth((b-t)/r);
+  function update(old,p,dt){
+    const dir=p.facing||1, v=p.vx/RUN, speed=sat(Math.abs(v));
+    const s=old||{v,ground:p.grounded,vy:p.vy,angle:0,turn:dir,stride:0,
+      bend:0,db:0,bud:0,dleaf:0,stretch:0,ds:0,pace:dir,land:2,impact:0};
+    const ground=p.grounded&&!p.onIce, launch=s.ground&&!p.grounded&&p.vy<0;
+    const touch=!s.ground&&p.grounded&&s.vy>75;
+    const impact=touch?sat((s.vy-90)/620):s.impact, land=touch?0:s.land+dt;
+    // A damped spring with an impulse at contact. A low hop barely depresses it.
+    let ds=s.ds, stretch=s.stretch;
+    if(launch){ds=6.9;stretch=.04}
+    if(touch){ds=-2.7-12*impact;stretch=-.015-.034*impact}
+    ds+=(-1140*stretch-35*ds)*dt;
+    stretch+=ds*dt;
+    const stride=lerp(s.stride,ground?smooth(speed*1.6):0,1-Math.exp(-dt*29));
+    const pace=Math.abs(v)>.04?Math.sign(v):s.pace;
+    // Keep alternating paws in phase across braking and turning. Each passing
+    // step spans the same ground distance regardless of the display frame rate.
+    const angle=(s.angle+(ground?dt*v*21.6:0))%(Math.PI*2);
+    const acc=Math.max(-1,Math.min(1,(v-s.v)/dt*.088));
+    let db=s.db+dt*(640*((p.grounded ? .104 : .061)*v+.173*acc-s.bend)-34*s.db);
+    const bend=s.bend+dt*db;
+    const turn=lerp(s.turn,dir,1-Math.exp(-dt*20));
+    const stepPulse=Math.sin(2*angle)*stride;
+    const leafTarget=-v*.43-bend*.86+stepPulse*.085-(p.grounded?0:Math.min(.3,p.vy/1800)*dir);
+    let dleaf=s.dleaf+(launch?4.7*dir:touch?-(2+impact*6)*dir:0);
+    dleaf+=dt*(285*(leafTarget-s.bud)-17*dleaf);
+    const bud=s.bud+dleaf*dt;
+    return {v,vy:p.vy,ground:p.grounded,angle,pace,turn,stride,
+      db,bend,dleaf,bud,stretch,ds,land,impact};
+  }
+  function apply(o,p,s,t,interest=null){
+    if(!s||o.roll||o.swimming)return;
+    const {angle,stride,turn,land,impact}=s;
+    const speed=sat(Math.abs(s.v)), idle=smooth((p.idleT-.14)/.28);
+    const flight=p.grounded?0:smooth(p.airT/.095);
+    const up=flight*(1-smooth((p.vy+280)/540)),down=flight*smooth((p.vy-20)/500);
+    const lookAround=idle*windowed(p.idleT,.75,2.1,.38);
+    const curious=idle*windowed(p.idleT,2.35,3.8,.46);
+    const breath=Math.sin(t*3.1)*.025*idle;
+    const greet=interest?.greet||0, focus=interest?.weight||0;
+    const gaze=lerp(turn*(1-2*lookAround-.45*curious),interest?.face??turn,focus);
+    const beat=Math.sin(angle)**2*stride;
+    const lean=s.bend+.018*stride*Math.sin(angle*2)+idle*.035*Math.sin(t*2.7)+greet*.075*gaze;
+    const stretch=s.stretch+breath-.031*beat-.039*up+.073*down-.035*greet;
+    o.sx=1/(1+stretch*.87);o.sy=1+stretch;o.breathe=0;
+    o.bob=0;o.step=0;
+    o.look=lerp(-1.6*up+1.6*down-.95*lookAround-1.6*curious,interest?.look||0,focus);
+    o.jumping=up>.52;
+    if(!p.mood && o.mood==='look')o.mood=null;
+    if(greet>.58)o.mood='happy';
+    const blink=1-.9*windowed(land,-.005,.098,.032)*smooth((impact-.46)*2.6);
+    o.blink=Math.min(o.blink,blink);
+    const float=idle*(.18+.18*Math.sin(t*3.1));
+    const rise=(.46+beat*(2.5+speed*.9)-stride*.36)*(1-flight)+float+up*1.3+greet*1.15;
+    o.motion={
+      rise,lean,face:gaze,shadow:p.grounded?1:Math.max(0,1-p.airT*18),
+      tilt:s.bud+.095*idle*Math.sin(t*3.1-.6)-.28*lookAround*turn+.22*greet*gaze,
+      splay:.11*stride*Math.sin(angle*2-.45)+.17*up-.14*down+.14*idle*Math.sin(t*3.1)
+    };
+    o.paws=[-1,1].map(side=>{
+      const phase=angle+(side<0?Math.PI:0);
+      const swing=Math.sin(phase), drive=Math.cos(phase);
+      const support=smooth((drive+.15)/.9);
+      const travel=9.6*swing;
+      const x=lerp(side*6,side*1.2-travel,stride);
+      const y=(1-support)*(1.7+Math.max(0,-drive)*2.1)*stride;
+      const lead=side*o.facing>0;
+      const reach=lead?8.7+1.35*up:7.7+2.25*up;
+      const airLift=lead?1.15*up+1:up*4.2+1.3;
+      const footX=lerp(x,side*(reach-1.7*down),flight);
+      const footY=lerp(y,airLift*(1-down),flight);
+      const toe=lerp(-swing*.33*stride, o.facing*(lead?-.34:.41)*(1-down),flight);
+      const base=-1.5-Math.abs(toe)*.75;
+      return [footX,base-footY,toe];
+    });
+  }
+  return {update,apply};
+})();
+
+const mimoAnimations=new WeakMap();
 function updatePlayer(dt) {
+  if (EXT && (EXT.holdPlayer || EXT.stumbling)) return;
   const p = G.p, L = G.L;
   p.moodT = Math.max(0, p.moodT - dt); if (p.moodT <= 0) p.mood = null;
   if (p.vy > 650 && !p.mood) setMood('scared', 0.2);
@@ -3125,12 +3381,15 @@ function updatePlayer(dt) {
   // wind and updraft zones, sampled at head, centre and feet
   const zx = Math.floor((p.x + p.w / 2) / T), zts = [tileAt(zx, Math.floor((p.y + 3) / T)), tileAt(zx, Math.floor((p.y + p.h / 2) / T)), tileAt(zx, Math.floor((p.y + p.h - 2) / T))];
   p.inWind = zts.includes(WIND_R) ? 1 : zts.includes(WIND_L) ? -1 : 0; p.inUp = zts[1] === UPDRAFT || zts[2] === UPDRAFT;
-  const target = dir * run + p.inWind * (mod && mod.wind != null ? mod.wind : p.wasGrounded ? WIND_GROUND : WIND_MAX - RUN);
+  const target = EXT && EXT.glideSpeed != null ? EXT.glideSpeed : dir * run + p.inWind * (mod && mod.wind != null ? mod.wind : p.wasGrounded ? WIND_GROUND : WIND_MAX - RUN);
   const acc = p.onIce ? ICE_ACCEL : mod && mod.accel != null ? mod.accel : p.wasGrounded ? ACCEL : AIR_ACCEL;
   if (p.vx < target) p.vx = Math.min(target, p.vx + acc * dt);
   else if (p.vx > target) p.vx = Math.max(target, p.vx - acc * dt);
   if (dir !== 0) p.facing = dir;
-  if (dir !== 0 && p.wasGrounded) p.walkT += dt * 12; else p.walkT = 0;
+  if (G.L.motion && !reduced()) {
+    if (p.wasGrounded && !p.onIce) p.walkT += Math.abs(p.vx)*dt*16/RUN;
+    if (p.wasGrounded && Math.abs(p.vx)<1) p.walkT=0;
+  } else if (dir !== 0 && p.wasGrounded) p.walkT += dt * 12; else p.walkT = 0;
   p.idleT = (dir === 0 && p.wasGrounded) ? p.idleT + dt : 0;
 
   p.x += p.vx * dt;
@@ -3152,7 +3411,7 @@ function updatePlayer(dt) {
   // world physics callbacks are guarded like the hooks: an error must never stop the game loop
   if (mod && mod.jump && p.jumpBuf > 0) { try { if (mod.jump(p) === true) p.jumpBuf = 0; } catch (e) { worldFail('Welt physics jump', e); } }
   if (p.jumpBuf > 0 && p.coyote > 0) {
-    p.vy = -JUMP; p.coyote = 0; p.jumpBuf = 0; p.canCut = true;
+    p.vy = -JUMP; if (EXT) extCall('onJump', p); p.coyote = 0; p.jumpBuf = 0; p.canCut = true;
     p.sx = 0.82; p.sy = 1.2; p.carried = null;
     dust(p, 4); SFX.jump(); SFX.hup(); if (progress.fun.disco) burst(p.x + p.w / 2, p.y + p.h, 10, CONFETTI(), 140, { grav: 300, rect: true, life: 0.6 });
   }
@@ -3185,18 +3444,20 @@ function updatePlayer(dt) {
   }
 
   for (const m of L.movers) {
-    if (p.vy < 0 || drop) continue;
+    if (m.ext && (m.off || m.deadly)) continue;
+    if (p.vy < 0 || (drop && !(m.ext && m.solid))) continue;
     if (p.x + p.w - 2 > m.x && p.x + 2 < m.x + m.w && p.prevBottom <= m.prevY + 8 && p.y + p.h >= m.y) {
       p.y = m.y - p.h; p.vy = 0; p.grounded = true; p.carried = m;
     }
   }
   // bodies of a world (a crab, a bubble, a raft) carry Mimo exactly like the movers
   for (const m of L.bodies) {
-    if (p.vy < 0 || drop || m.off) continue;
+    if (m.ext || p.vy < 0 || drop || m.off) continue;   // bodies of an extension are among the movers above
     if (p.x + p.w - 2 > m.x && p.x + 2 < m.x + m.w && p.prevBottom <= m.prevY + 8 && p.y + p.h >= m.y) {
       p.y = m.y - p.h; p.vy = 0; p.grounded = true; p.carried = m;
     }
   }
+  if (EXT && L.bodies.length && extBodiesHit(p)) return;
 
   for (const mu of L.mushrooms) {
     const mx = mu.x * T, my = mu.y * T;
@@ -3206,6 +3467,7 @@ function updatePlayer(dt) {
     }
   }
 
+  if (EXT) extCall('onPlayerStep', p);
   if (p.grounded && !p.wasGrounded && p.airT > 0.12) { p.sx = 1.25; p.sy = 0.78; dust(p, 5); SFX.land(); }
   p.airT = p.grounded ? 0 : p.airT + dt;
 
@@ -3235,7 +3497,7 @@ function updatePlayer(dt) {
   const hx0 = Math.floor((p.x + 5) / T), hx1 = Math.floor((p.x + p.w - 5) / T);
   for (let ty = hy0; ty <= hy1; ty++) for (let tx = hx0; tx <= hx1; tx++) {
     const t = tileAt(tx, ty);
-    if (t === THORN_UP && p.y + p.h - 5 > ty * T + 8) { hurt(); return; }
+    if (t === THORN_UP && p.y + p.h - 5 > ty * T + 8) { if (L.ext && extCall('trips', tx, ty)) continue; hurt(); return; }
     if (t === TTHORN && thornExt(tx, ty) > 0.55 && p.y + p.h - 5 > ty * T + 10) { hurt(); return; }
     if (t === THORN_DOWN && p.y + 6 < ty * T + T - 8) { hurt(); return; }
   }
@@ -3269,6 +3531,7 @@ function updatePlayer(dt) {
       burst(hx, hy, 20, [P.star, P.toggleA], 160, { grav: 200, rect: true }); ring(hx, hy, P.toggleA); floater(hx, hy - 12, 'Geheimstern!', P.toggleA);
     }
   }
+  if (EXT) extSecrets(cx, cy);
   if (L.key && !G.keyGot) {
     const kx = L.key.x * T + T / 2, ky = L.key.y * T + T / 2;
     if (Math.hypot(cx - kx, cy - ky) < 24) { G.keyGot = true; SFX.key(); setMood('happy', 0.8); burst(kx, ky, 14, P.key, 140, { grav: 200 }); ring(kx, ky, P.key); floater(kx, ky - 10, 'Schlüssel', P.key); shake(0.3); }
@@ -3281,12 +3544,15 @@ function updatePlayer(dt) {
     sw.press = Math.max(0, sw.press - dt * 4);
   }
   for (const f of L.checkpoints) {
-    if (!f.active && overlapsTile(p, f.x, f.y, 2)) {
+    if (!f.active && (f.crown
+      ? p.x + p.w/2 >= f.x*T && p.x + p.w/2 < (f.x+1)*T && p.vx >= 0
+      : overlapsTile(p, f.x, f.y, 2))) {
       for (const o of L.checkpoints) o.active = false;
       f.active = true; f.wave = 1; SFX.flag(); setMood('happy', 0.6);
       G.respawn = { x: f.x * T + (T - p.w) / 2, y: (f.y + 1) * T - p.h };
       burst(f.x * T + 12, f.y * T + 8, 12, [P.switchOn, P.star], 110, { grav: 200, rect: true });
       floater(f.x * T + 12, f.y * T - 4, 'Gespeichert', P.switchOn);
+      if (EXT) extCheckpoint(f);
       if (G.replay && progress.ghostOn) {
         const g = G.replay, n = Math.floor(g.length / 3), fx = f.x * T + 16, fy = f.y * T;
         for (let i = 0; i < n; i++) if (Math.abs(g[i * 3] + 11 - fx) < 22 && Math.abs(g[i * 3 + 1] - fy) < 48) {
@@ -3304,7 +3570,11 @@ function updatePlayer(dt) {
     const was = d.open;
     d.open += ((near ? 1 : 0) - d.open) * Math.min(1, dt * 5);
     if (near && was < 0.05) SFX.open();
-    if (unlocked && Math.abs(cx - dx) < 12 && Math.abs(cy - dy) < 20 && p.grounded) { win(); return; }
+    if (unlocked && Math.abs(cx - dx) < 12 && Math.abs(cy - dy) < 20 && p.grounded) {
+      // an extension may play its own closing scene first and then call api.win()
+      if (EXT) { if (G.state === 'play' && !extCall('onDoor', d)) win(); return; }
+      win(); return;
+    }
   }
 }
 
@@ -3371,13 +3641,17 @@ function update(dt) {
   G.intro += dt; G.wipe += dt; G.touchHint = Math.max(0, G.touchHint - dt);
   G.shake = Math.max(0, G.shake - dt * 3);
   updateMovers();
-  // the world moves its own things first, so a body that carries Mimo has moved before he does (like the movers)
-  wcall('update', dt); stepBodies();
+  if (EXT) extStep(dt);
+  else { wcall('update', dt); stepBodies(); }   // the world moves its own things first, so a body that carries Mimo has moved before he does
   if (G.state === 'play') {
     // the clock (and the ghost recording) starts with the first step or jump, not when the level appears
     if (!G.clockOn && (input.left || input.right || input.jumpQueued || input.jumpHeld)) G.clockOn = true;
     if (G.clockOn) { G.levelTime += dt; G.recT += dt; if (G.recT >= GHOST_DT) { G.recT -= GHOST_DT; G.rec.push(Math.round(G.p.x), Math.round(G.p.y), G.p.facing); } }
     updatePlayer(dt);
+    if(G.L.motion && !reduced() && G.p && !EXT?.holdPlayer){
+      const p=G.p;
+      mimoAnimations.set(p,MimoMotion.update(mimoAnimations.get(p),p,dt));
+    }
   }
   else if (G.state === 'replay') {
     const g = G.replayRec, n = Math.floor(g.length / 3);
@@ -3387,6 +3661,7 @@ function update(dt) {
     G.p.walkT += dt * 12;
     if (i >= n - 1) { G.state = 'win'; G.stateT = WIN_TIME; G.levelTime = G.replayDone; showWin(); }
   }
+  else if (G.state === 'cine' && G.puppet) { G.stateT += dt; puppetStep(dt); }
   else {
     G.stateT += dt;
     if (G.state === 'dead' && G.stateT >= DEATH_TIME) respawn();
@@ -3451,7 +3726,7 @@ function runHost() {
 async function startBonus() {
   leaveBoss(); hideOverlays(); stopSky(); stopRun(); stopDash(); Rumble.level(0); releaseAll();
   G.L = null; G.bonus = null; G.mode = 'bonus'; G.daily = false; G.state = 'play';
-  hudLevel.textContent = 'Bonus · Sternenbahn'; $('hudStats').hidden = false; hudTime.hidden = true; hudTries.hidden = true; chipStars.hidden = false;
+  setHudLevel('Bonus · Sternenbahn'); $('hudStats').hidden = false; hudTime.hidden = true; hudTries.hidden = true; chipStars.hidden = false;
   hudStars.textContent = '0/' + BONUS_STARS;
   hintEl.textContent = 'Die Sternenbahn wird geladen.';
   Music.start(); Music.duck(false);
@@ -3677,7 +3952,7 @@ function dashGhost() {
   return d.ghost || null;
 }
 function dashHudLabels() {
-  hudLevel.textContent = dashMode === 'endless' ? 'Sternenbahn · Endlos' : dashDaily ? 'Sternenbahn · Strecke des Tages' : 'Sternenbahn · Abenteuer';
+  setHudLevel(dashMode === 'endless' ? 'Sternenbahn · Endlos' : dashDaily ? 'Sternenbahn · Strecke des Tages' : 'Sternenbahn · Abenteuer');
   $('hudStats').hidden = false; hudTime.hidden = true; hudTries.hidden = true; chipStars.hidden = false;
   hudStars.textContent = dashMode === 'endless' ? '0' : '0/' + BONUS_STARS;
   dashTicks = '';
@@ -3897,14 +4172,16 @@ const ease2 = (k) => k * k * (3 - 2 * k);
 
 // speech box for the 2D bosses (the same layer the 3D cutscenes use)
 const talk = { who: null, text: '', t: 0, dur: 0, shown: -1, voice: '' };
-function bossSay(who, text, dur, voice) { Object.assign(talk, { who, text, t: 0, dur: dur || Math.max(2, text.length * 0.06 + 1.2), shown: -1, voice: voice || 'brummel' }); }
+// a boss on the ground (König Mampf, Yeti Flocke) talks from the top of the picture, so the box never hides him
+const BOSS_SAYS_TOP = new Set(['mampf', 'yeti']);
+function bossSay(who, text, dur, voice) { Object.assign(talk, { who, text, t: 0, dur: dur || Math.max(2, text.length * 0.06 + 1.2), shown: -1, voice: voice || 'brummel', top: BOSS_SAYS_TOP.has(voice) }); }
 function updateTalk(dt) {
   if (!talk.who) return;
   talk.t += dt;
   const n = Math.min(talk.text.length, Math.floor(talk.t * 32));
   if (n !== talk.shown) {
     for (let i = Math.max(0, talk.shown + 1); i <= n && i < talk.text.length; i++) if (i % 3 === 0 && /[A-Za-zÄÖÜäöüß]/.test(talk.text[i])) SFX.talk(talk.voice);
-    talk.shown = n; onCine({ who: talk.who, text: talk.text.slice(0, n), full: talk.text });
+    talk.shown = n; onCine({ who: talk.who, text: talk.text.slice(0, n), full: talk.text, top: !!talk.top });
   }
   if (talk.t > talk.dur) { talk.who = null; onCine({ who: null }); }
 }
@@ -3933,7 +4210,7 @@ function makeBoss(def) {
 function startBoss(w) { hideOverlays(); loadBoss(w); G.daily = false; }
 function loadBoss(w, keepAttempts) {
   const def = BOSSES[w];
-  leaveBoss(); stopRun(); stopSky(); stopDash();
+  leaveBoss(); stopRun(); stopSky(); stopDash(); extLeave();
   G.mode = 'boss'; G.bossW = w; G.bonus = null; Rumble.level(0);
   G.rewardHat = null;
   G.L = parseLevel(def); G.L.night = !!def.night;
@@ -3985,12 +4262,24 @@ function bossRespawn() {
 
 // ---------- boss cutscene ----------
 const onceAt = (c, key, at, fn) => { if (c.t >= at && !c.ev.has(key)) { c.ev.add(key); fn(); } };
+// the intro shows the whole arena: on a screen narrower than the arena the camera steps back until it fits,
+// after the intro it goes back to following Mimo at full size
+// (the black bars of the intro take 11 % at the top and at the bottom; from the sky to just below the floor must fit between them)
+const CINE_BARS = 0.22;
+function bossArenaFrame() {
+  const wW = G.L.w * T, wH = G.L.h * T, seen = BOSS_FLOOR + 10;
+  if (VIEW_W >= wW) return { x: wW / 2, y: wH / 2, speed: 6, zoom: 1 };
+  return { x: wW / 2, y: seen / 2, speed: 6, zoom: Math.min(1, VIEW_W / wW, (VIEW_H * (1 - CINE_BARS)) / seen) };
+}
 function startBossCine(B, full) {
   G.state = 'cine'; B.cine = { t: 0, full, ev: new Set() };
+  G.camGoal = bossArenaFrame(); G.camZoom = G.camGoal.zoom; snapCamera();
   onCine({ bars: true, skip: true }); bossBar(null);
 }
 function stepBossCine(B, dt) {
   const c = B.cine; c.t += dt;
+  // Mimo's squash springs back here too (the player update does not run during the intro)
+  const p = G.p, relax = Math.min(1, dt * 11); p.sx += (1 - p.sx) * relax; p.sy += (1 - p.sy) * relax;
   if (input.jumpQueued) { input.jumpQueued = false; if (c.t > 0.15) { endBossCine(B); return; } }
   // a short scene of a world boss (phase change): no lines of its own, it only ends (the boss draws and says what happens)
   if (c.scene) { if (c.t > c.scene) endBossCine(B); return; }
@@ -4010,7 +4299,7 @@ function stepBossCine(B, dt) {
 // a world boss starts a short skippable scene mid-fight (bars, Mimo waits); its enter() hook runs at the end, like after the intro
 function bossScene(B, seconds) { startBossCine(B, false); B.cine.scene = Math.max(0.3, seconds || 2.5); }
 function endBossCine(B) {
-  B.cine = null; onCine({ bars: false, skip: false });
+  B.cine = null; onCine({ bars: false, skip: false }); G.camGoal = null;
   G.state = 'play'; G.stateT = 0; input.jumpQueued = false;
   if (!B.music) { B.music = B.def.song; Music.start(); }
   if (B.kind === 'mampf') { B.y = BOSS_FLOOR; B.vy = 0; }
@@ -4068,6 +4357,29 @@ function yetiNext(B) {
   if (s !== 'stomp' && s !== 'throw' && !B.pillars.length && !B.shots.some((q) => q.type === 'icicle' && q.stick)) s = 'stomp'; else B.cyc++;
   bossSet(B, s);
 }
+// Frau Huhu's entrance: she shoots in from the right, swoops low over the meadow (Mimo ducks as she passes), turns a
+// loop on the left with a few feathers and sails back to her place. Everything stays inside the arena, so it is seen.
+const HUHU_SWOOP = 1.25, HUHU_SETTLE = 1.15, HUHU_FEATHERS = ['#E9DDF7', '#FFFFFF', '#CDB8E8'];
+function huhuEnter(B) {
+  const t = B.t, p = G.p;
+  const high = BOSS_HOVER - 70, low = BOSS_FLOOR - 78;
+  if (t < HUHU_SWOOP) {
+    // a dive that is lowest right over Mimo's head at the left end
+    const u = t / HUHU_SWOOP, d = (u - 0.85) / 0.85;
+    B.x = 21 * T - 18.5 * T * u; B.dir = -1;
+    B.y = low + (high - low) * d * d;
+    if (!B.said.swoosh) { B.said.swoosh = true; SFX.hoot(); }
+    if (!B.said.duck && Math.abs(B.x - (p.x + p.w / 2)) < 90) { B.said.duck = true; p.sx = 1.3; p.sy = 0.65; SFX.sw(); }
+    B.swoopEndY = B.y;
+    return;
+  }
+  // pull up in a loop and sail back to her place
+  const u = Math.min(1, (t - HUHU_SWOOP) / HUHU_SETTLE), e = ease2(u), y0 = B.swoopEndY || low;
+  if (!B.said.loop) { B.said.loop = true; burst(B.x, B.y, 10, HUHU_FEATHERS, 90, { grav: 40 }); }
+  B.x = 2.5 * T + (14 * T - 2.5 * T) * e; B.dir = u < 0.85 ? 1 : -1;
+  B.y = y0 + (BOSS_HOVER - y0) * e - 120 * Math.sin(Math.PI * e);
+  if (u >= 1) { B.x = 14 * T; B.y = BOSS_HOVER; B.dir = -1; B.state = 'wait'; }
+}
 const BOSS_AI = {
   mampf(B, dt) {
     const ph = bossPhase(B), p = G.p, px = p.x + p.w / 2;
@@ -4101,7 +4413,8 @@ const BOSS_AI = {
               burst(B.x, BOSS_FLOOR - 4, 26, [BOSS_MUD, BOSS_MUD_HI], 230, { grav: 620, vy: -120 }); floater(B.x, B.y - 70, 'Platsch!', BOSS_MUD);
               bossBark(B, 'stun');
             } else {
-              bossLand(B, true, ph >= 2); B.chain++;
+              // the ground wave only in the first phase: with the double and triple flop it was one thing too many
+              bossLand(B, ph === 0, ph >= 2); B.chain++;
               if (B.chain <= ph) { B.n = 0; B.t = 0; } else bossSet(B, B.hp < B.def.hp ? 'spores' : 'rest');
             }
           }
@@ -4128,7 +4441,7 @@ const BOSS_AI = {
     // the finale blows: the wind turns every few seconds, with a calm second in between
     if (ph >= 2 && G.state === 'play') { B.windT += dt; const k = B.windT % 6; B.windDir = k < 1 ? 0 : (Math.floor(B.windT / 6) % 2 ? 1 : -1) * Math.min(1, k - 1, (6 - k) * 2); } else B.windDir = 0;
     switch (B.state) {
-      case 'enter': { const e = ease2(Math.min(1, B.t / 1.5)); B.x = 21 * T + (14 * T - 21 * T) * e; B.y = -40 + (BOSS_HOVER + 40) * e; B.dir = -1; if (e >= 1) B.state = 'wait'; break; }
+      case 'enter': { huhuEnter(B); break; }
       case 'wait': B.y = BOSS_HOVER + Math.sin(B.anim * 2) * 6; break;
       case 'idle': B.y += (BOSS_HOVER - B.y) * Math.min(1, dt * 4); if (B.t > 0.35) { bossSet(B, 'hover'); B.drops = 0; B.dropT = Math.min(1.6, Math.max(B.dropT, 1.1)); } break;
       case 'hover': {
@@ -4782,6 +5095,12 @@ function camTarget() {
   // a world boss may look elsewhere (up to a head above the screen); the level edges still hold the camera
   const B = G.mode === 'boss' && G.boss, look = B && B.def.hooks && B.def.hooks.camera ? B.def.hooks.camera(B, { x: tx, y: ty }) : null;
   if (look) { tx = look.x; ty = look.y; }
+  if (EXT && EXT.framePlayer && !G.camGoal) {
+    const frame = extCall('framePlayer', tx, ty);
+    if (frame) { tx = frame.x; ty = frame.y; }
+  }
+  if (EXT && EXT.frameRow && !G.camGoal) { const row = extCall('frameRow', ty); if (row != null) ty = row; }
+  if (G.camGoal) { tx = G.camGoal.x - VIEW_W / 2; ty = G.camGoal.y - VIEW_H / 2; }
   tx = hi <= lo ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, tx));
   ty = wH <= VIEW_H ? (wH - VIEW_H) / 2 : Math.max(0, Math.min(wH - VIEW_H, ty));
   return { x: tx, y: ty };
@@ -4789,11 +5108,20 @@ function camTarget() {
 // the zoom of a world scene (api.cine.camera), 1 otherwise
 const camZoom = () => (G.state === 'cine' && G.cineCam && G.cineCam.zoom) || 1;
 function snapCamera() { const t = camTarget(); G.cam.x = t.x; G.cam.y = t.y; }
+// the chips of the header lie over the picture on a phone: the closer Mimo's head comes to them on a high jump, the
+// faster the camera follows him up (1 far away, so nothing changes there). For worlds with headerRoom: true.
+const HEAD_NEAR = 70, HEAD_PULL = 6;
+function headerPull(ty) {
+  if (!HUD_PAD || !(EXT && EXT.headerRoom) || G.camGoal || ty >= G.cam.y) return 1;
+  const gap = G.p.y - G.cam.y - HUD_PAD - 8, u = Math.max(0, Math.min(1, 1 - gap / HEAD_NEAR));
+  return 1 + HEAD_PULL * u * u * (3 - 2 * u);
+}
 function updateCamera(dt) {
   // a world scene (api.cine.camera) holds the camera itself, also beyond the level edges
   if (G.state === 'cine' && G.cineCam) { G.cam.x = G.cineCam.x; G.cam.y = G.cineCam.y; return; }
-  const t = camTarget(); const k = 1 - Math.exp(-6 * dt);
-  G.cam.x += (t.x - G.cam.x) * k; G.cam.y += (t.y - G.cam.y) * k;
+  const t = camTarget(); const k = 1 - Math.exp(-((G.camGoal && G.camGoal.speed) || 6) * dt);
+  G.cam.x += (t.x - G.cam.x) * k; G.cam.y += (t.y - G.cam.y) * Math.min(1, k * headerPull(t.y));
+  if (G.camGoal || G.camZoom !== 1) { G.camZoom += (((G.camGoal && G.camGoal.zoom) || 1) - G.camZoom) * k; if (!G.camGoal && Math.abs(G.camZoom - 1) < 0.002) G.camZoom = 1; }
 }
 
 // ---------- Render ----------
@@ -4881,12 +5209,14 @@ function drawPollen() {
 }
 
 function drawTiles() {
-  const L = G.L, cam = G.cam, def = worldOf(L.world), own = def.hooks.drawTile && def.hooks.drawTile.length ? def.hooks.drawTile : null;
+  const L = G.L, cam = G.cam, def = worldOf(L.world), own = def.hooks.drawTile && def.hooks.drawTile.length ? def.hooks.drawTile : null, skin = EXT && EXT.drawTile ? EXT : null;
   const x0 = Math.max(0, Math.floor(cam.x / T)), x1 = Math.min(L.w - 1, Math.floor((cam.x + VIEW_W) / T));
   const y0 = Math.max(0, Math.floor(cam.y / T)), y1 = Math.min(L.h - 1, Math.floor((cam.y + VIEW_H) / T));
   for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
     const t = L.tiles[ty][tx]; if (t === EMPTY) continue;
     const x = tx * T, y = ty * T;
+    if (skin && L.bare && L.bare.has(ty * L.w + tx)) continue;
+    if (skin && extTile(t, tx, ty, x, y)) continue;
     if (own && own.some((f) => f(t, tx, ty, x, y, ctx) === true)) continue;
     switch (t) {
       case SOLID: drawGround(tx, ty, x, y); break;
@@ -5090,13 +5420,8 @@ function drawItems() {
     const sp = (t * 1.5 + s.seed * 0.7) % 2; if (sp < 0.4) { ctx.globalAlpha = 1 - sp / 0.4; ctx.fillStyle = P.dust; ctx.beginPath(); ctx.arc(7, -7, 2.2, 0, Math.PI * 2); ctx.fill(); }
     ctx.restore(); ctx.globalAlpha = 1;
   }
-  if (L.hidden && !L.hidden.got) {
-    const x = L.hidden.x * T + T / 2, y = L.hidden.y * T + T / 2 + Math.sin(t * 1.6) * 3;
-    ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(t * 1.1) * 0.25); ctx.globalAlpha = 0.35 + 0.15 * Math.sin(t * 2);
-    ctx.strokeStyle = P.toggleA; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]); ctx.beginPath();
-    for (let i = 0; i < 10; i++) { const r = i % 2 ? 4.5 : 10, a = -Math.PI / 2 + i * Math.PI / 5; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
-    ctx.closePath(); ctx.stroke(); ctx.setLineDash([]); ctx.restore(); ctx.globalAlpha = 1;
-  }
+  if (L.hidden && !L.hidden.got) drawSecret(L.hidden, t);
+  if (EXT) for (const h of L.secrets) if (!h.got) drawSecret(h, t);
   if (L.key && !G.keyGot) {
     const x = L.key.x * T + T / 2, y = L.key.y * T + T / 2 + Math.sin(t * 2.5) * 3;
     const glow = ctx.createRadialGradient(x, y, 2, x, y, 18); glow.addColorStop(0, P.starGlow); glow.addColorStop(1, 'rgba(0,0,0,0)');
@@ -5124,6 +5449,7 @@ function drawItems() {
   }
   const mushSkin = worldOf(L.world).drawMushroom;
   for (const mu of L.mushrooms) {
+    if (EXT && EXT.drawMushroom && extCall('drawMushroom', ctx, mu)) continue;
     const x = mu.x * T + T / 2, y = mu.y * T + T;
     if (mushSkin) { mushSkin(mu, x, y, ctx); continue; }
     const sq = mu.squash, breathe = reduced() ? 0 : Math.sin(t * 2.5 + mu.x) * 0.03;
@@ -5134,7 +5460,15 @@ function drawItems() {
     ctx.beginPath(); ctx.arc(-6, -22, 2.2, 0, Math.PI * 2); ctx.arc(4, -24, 1.8, 0, Math.PI * 2); ctx.arc(8, -20, 1.5, 0, Math.PI * 2); ctx.fill();
     ctx.restore(); ctx.globalAlpha = 1;
   }
-  if (L.door && !L.door.shut) drawDoor(L.door);
+  if (L.door && !L.door.shut && !(EXT && EXT.drawDoor && extCall('drawDoor', ctx, L.door))) drawDoor(L.door);
+}
+// a secret star: a dashed outline that only shows to those who look closely
+function drawSecret(h, t) {
+  const x = h.x * T + T / 2, y = h.y * T + T / 2 + Math.sin(t * 1.6) * 3;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(t * 1.1) * 0.25); ctx.globalAlpha = 0.35 + 0.15 * Math.sin(t * 2);
+  ctx.strokeStyle = P.toggleA; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]); ctx.beginPath();
+  for (let i = 0; i < 10; i++) { const r = i % 2 ? 4.5 : 10, a = -Math.PI / 2 + i * Math.PI / 5; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+  ctx.closePath(); ctx.stroke(); ctx.setLineDash([]); ctx.restore(); ctx.globalAlpha = 1;
 }
 function drawDoor(d) {
   const x = d.x * T + 4, y = d.y * T - 12, w = 24, h = 44;
@@ -5167,6 +5501,7 @@ function drawDoor(d) {
 }
 function drawMovers() {
   for (const m of G.L.movers) {
+    if (m.ext) continue; // the extension draws its own bodies
     ctx.strokeStyle = P.crumbleInk; ctx.globalAlpha = 0.18; ctx.setLineDash([3, 6]); ctx.lineWidth = 1.5; ctx.beginPath();
     if (m.axis === 'x') { ctx.moveTo(m.bx + 6, m.by + 6); ctx.lineTo(m.bx + m.dist * T + m.w - 6, m.by + 6); }
     else { ctx.moveTo(m.bx + m.w / 2, m.by + 6); ctx.lineTo(m.bx + m.w / 2, m.by + m.dist * T + 6); }
@@ -5195,20 +5530,36 @@ function drawMimo(cx, bottom, o) {
   const bob = o.bob || 0, step = o.step || 0, facing = o.facing || 1, blink = o.blink == null ? 1 : o.blink;
   const outfit = o.hat ? { ...(o.outfit || progress.outfit), hat: o.hat } : o.outfit || progress.outfit;
   ctx.save(); ctx.translate(cx, bottom); ctx.scale((o.sx || 1) * scale * (1 - breathe), (o.sy || 1) * scale * (1 + breathe)); ctx.globalAlpha = alpha;
+  if (o.roll) {
+    ctx.translate(0, -h / 2);
+    ctx.rotate(o.roll);
+    ctx.translate(0, h / 2);
+  }
   let bodyColor = o.tint || outfitColor(outfit);
   if (!o.tint && outfit.color === 'c_rainbow') { const gr = ctx.createLinearGradient(0, -h - (o.bob || 0), 0, 0); gr.addColorStop(0, P.mush); gr.addColorStop(0.5, P.star); gr.addColorStop(1, P.mimoMint); bodyColor = gr; }
-  const top = -h - bob;
+  const top = -h - bob, motion = o.motion;
   if (!o.tint) { const cc = COSTUMES.find((x) => x.id === outfit.color); const painted = cc && cc.paint && cc.paint(ctx, { top, h }); if (painted) bodyColor = painted; }
-  ctx.fillStyle = P.mimoInk; ctx.globalAlpha = alpha * 0.14;
+  ctx.fillStyle = P.mimoInk; ctx.globalAlpha = (o.swimming ? 0 : alpha * 0.14 * (o.motion?.shadow ?? 1));
   ctx.beginPath(); ctx.ellipse(0, 0, 11, 2.5, 0, 0, Math.PI * 2); ctx.fill();
   ctx.globalAlpha = alpha;
   // what a world's wardrobe piece may know: live = this is the Mimo being played (not a picture in the wardrobe)
-  const tiltNow = -(o.vx || 0) / RUN * 0.5 + ((o.vy || 0) < -50 ? 0.25 : (o.vy || 0) > 100 ? -0.25 : 0);
+  const tiltNow = motion ? motion.tilt : -(o.vx || 0) / RUN * 0.5 + ((o.vy || 0) < -50 ? 0.25 : (o.vy || 0) > 100 ? -0.25 : 0);
   const wo = { top, tilt: tiltNow, facing, alpha, bob, w, h, live: !!o.live, mood: o.mood || null };
   drawWorldCostume(outfit.acc, wo, 'back');
-  // paws
+  // Keep the lifted paw attached to the body, even at full extension.
+  if(o.paws && !o.swimming && !o.roll){
+    for(const [x,y,a] of o.paws){
+      ctx.beginPath();ctx.ellipse(x,y,5,3,a,0,Math.PI*2);
+      ctx.fillStyle=bodyColor;ctx.fill();ctx.fillStyle=P.mimoInk;ctx.globalAlpha=alpha*.16;ctx.fill();ctx.globalAlpha=alpha;
+    }
+  }else{
   ctx.fillStyle = bodyColor; ctx.beginPath(); ctx.ellipse(-6 + step, -1.5, 5, 3, 0, 0, Math.PI * 2); ctx.ellipse(6 - step, -1.5, 5, 3, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = P.mimoInk; ctx.globalAlpha = alpha * 0.16; ctx.beginPath(); ctx.ellipse(-6 + step, -1.5, 5, 3, 0, 0, Math.PI * 2); ctx.ellipse(6 - step, -1.5, 5, 3, 0, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = alpha;
+  }
+  if(motion){
+    ctx.translate(0,-motion.rise);
+    ctx.transform(1,0,-motion.lean,1,0,0);
+  }
   if (outfit.acc === 'a_cape') {
     const fl = Math.sin(G.time * 7) * 1.4 + Math.min(1, Math.abs(o.vx || 0) / RUN) * 5, lift = Math.max(-6, Math.min(6, (o.vy || 0) / 90));
     ctx.fillStyle = P.thorn; ctx.beginPath(); ctx.moveTo(-facing * 2, -h - bob + 8); ctx.quadraticCurveTo(-facing * (13 + fl), -h - bob + 12, -facing * (15 + fl), -3 - lift);
@@ -5219,7 +5570,8 @@ function drawMimo(cx, bottom, o) {
   if (outfit.hat === 'h_leaf') {
     ctx.save(); ctx.translate(1, top + 2); ctx.rotate(tilt);
     ctx.strokeStyle = P.leaf; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(1, -5, 0, -8); ctx.stroke();
-    ctx.fillStyle = P.leaf; ctx.beginPath(); ctx.ellipse(-4, -8, 4.5, 2.4, -0.6, 0, Math.PI * 2); ctx.ellipse(4, -9, 4.5, 2.4, 0.6, 0, Math.PI * 2); ctx.fill();
+    const flex=motion?motion.splay:0;
+    ctx.fillStyle = P.leaf; ctx.beginPath(); ctx.ellipse(-4, -8-flex*2, 4.5, 2.4, -0.6+flex, 0, Math.PI * 2); ctx.ellipse(4, -9-flex*2, 4.5, 2.4, 0.6-flex, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
   ctx.fillStyle = bodyColor;
@@ -5294,19 +5646,31 @@ function drawMimo(cx, bottom, o) {
     ctx.restore(); ctx.globalAlpha = alpha;
   }
   drawWorldCostume(outfit.acc, wo);
-  // face
-  ctx.save(); ctx.scale(facing, 1);
+  // world costume, then the face. A rear view (o.reveal 0) hides it. While turning (0 < reveal < 1) the normal-size features slide in around the
+  // silhouette instead of being squeezed into the middle of the back.
+  if (o.reveal === 0) { ctx.restore(); return; }
+  ctx.save(); if(motion && o.reveal==null)ctx.translate((motion.face-facing)*4.5,0); ctx.scale(facing, 1);
+  if (o.reveal != null && o.reveal < 1) {
+    ctx.beginPath(); ctx.moveTo(-11, top); ctx.lineTo(9, top);
+    ctx.quadraticCurveTo(10, top + 8, 11, -9); ctx.lineTo(11, 0); ctx.lineTo(-11, 0); ctx.closePath(); ctx.clip();
+    ctx.translate(13 * (1 - o.reveal), 0);
+  }
   const eyeY = -h / 2 - 3 - bob, mood = o.mood || null;
-  const lookX = mood === 'look' ? Math.sin(G.time * 1.6) * 1.6 : 0;
+  const lookX = !motion && mood === 'look' ? Math.sin(G.time * 1.6) * 1.6 : 0;
   const look = (o.look || 0) + (mood === 'sleepy' ? 1 : 0);
   const eyeH = mood === 'scared' ? 4.4 : mood === 'sleepy' ? 1.3 : 3.6, eyeW = mood === 'scared' ? 2.8 : 2.5;
   ctx.fillStyle = P.mimoInk;
-  if (mood === 'happy' || mood === 'piep') {
+  if (mood === 'yuck') {
+    // disgusted: eyes squeezed shut ( > < )
+    ctx.strokeStyle = P.mimoInk; ctx.lineWidth = 1.7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(-1, eyeY - 2.4); ctx.lineTo(2.6, eyeY); ctx.lineTo(-1, eyeY + 2.4);
+    ctx.moveTo(10, eyeY - 2.4); ctx.lineTo(6.4, eyeY); ctx.lineTo(10, eyeY + 2.4); ctx.stroke();
+  } else if (mood === 'happy' || mood === 'piep') {
     ctx.strokeStyle = P.mimoInk; ctx.lineWidth = 2; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.arc(1, eyeY + 1, 2.6, Math.PI * 1.15, Math.PI * 1.85); ctx.moveTo(10.6, eyeY + 1); ctx.arc(8, eyeY + 1, 2.6, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
   } else {
     ctx.beginPath(); ctx.ellipse(1 + lookX, eyeY + look, eyeW, eyeH * blink, 0, 0, Math.PI * 2); ctx.ellipse(8 + lookX, eyeY + look, eyeW, eyeH * blink, 0, 0, Math.PI * 2); ctx.fill();
-    if (blink > 0.5 && mood !== 'sleepy') { ctx.fillStyle = P.dust; ctx.globalAlpha = alpha * 0.9; ctx.beginPath(); ctx.arc(1.9 + lookX, eyeY + look - 1.4, 0.9, 0, Math.PI * 2); ctx.arc(8.9 + lookX, eyeY + look - 1.4, 0.9, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = alpha; ctx.fillStyle = P.mimoInk; }
+    if (blink > 0.5 && mood !== 'sleepy') { ctx.fillStyle = P.dust; ctx.globalAlpha = alpha * 0.9; ctx.beginPath(); ctx.arc((motion?1+.9*motion.face*facing:1.9) + lookX, eyeY + look - 1.4, 0.9, 0, Math.PI * 2); ctx.arc((motion?8+.9*motion.face*facing:8.9) + lookX, eyeY + look - 1.4, 0.9, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = alpha; ctx.fillStyle = P.mimoInk; }
   }
   if (outfit.acc === 'a_glasses') {
     ctx.strokeStyle = P.mimoInk; ctx.lineWidth = 1.4; ctx.globalAlpha = alpha * 0.8;
@@ -5315,12 +5679,20 @@ function drawMimo(cx, bottom, o) {
     ctx.globalAlpha = alpha;
   }
   drawWorldCostume(outfit.acc, { ...wo, eyeY }, 'face');
-  ctx.fillStyle = P.blush; ctx.globalAlpha = alpha * 0.8;
+  ctx.fillStyle = mood === 'yuck' ? '#8FC49A' : P.blush; ctx.globalAlpha = alpha * (mood === 'yuck' ? 0.95 : 0.8);
   ctx.beginPath(); ctx.ellipse(-3, eyeY + 6, 2.6, 1.6, 0, 0, Math.PI * 2); ctx.ellipse(10, eyeY + 6, 2.6, 1.6, 0, 0, Math.PI * 2); ctx.fill();
   ctx.globalAlpha = alpha;
   ctx.strokeStyle = P.mimoInk; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
   ctx.beginPath();
-  if (mood === 'piep') { ctx.fillStyle = P.mimoInk; ctx.ellipse(4.5, eyeY + 6.5, 2.7, 3.4, 0, 0, Math.PI * 2); ctx.fill(); }
+  if (mood === 'yuck') {
+    // a wavy mouth and the tongue hanging out
+    ctx.lineWidth = 1.1;
+    ctx.moveTo(0.4, eyeY + 6.4); ctx.quadraticCurveTo(1.7, eyeY + 4.9, 3, eyeY + 6.2); ctx.quadraticCurveTo(4.5, eyeY + 7.6, 6, eyeY + 6.2); ctx.quadraticCurveTo(7.3, eyeY + 4.9, 8.6, eyeY + 6.4); ctx.stroke();
+    ctx.fillStyle = '#E9798C'; ctx.strokeStyle = '#B4506A'; ctx.lineWidth = 0.5;
+    ctx.beginPath(); ctx.moveTo(3.1, eyeY + 6.6); ctx.quadraticCurveTo(3, eyeY + 10.6, 4.5, eyeY + 10.6); ctx.quadraticCurveTo(6, eyeY + 10.6, 5.9, eyeY + 6.6); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(4.5, eyeY + 7.4); ctx.lineTo(4.5, eyeY + 9.6); ctx.stroke();
+  }
+  else if (mood === 'piep') { ctx.fillStyle = P.mimoInk; ctx.ellipse(4.5, eyeY + 6.5, 2.7, 3.4, 0, 0, Math.PI * 2); ctx.fill(); }
   else if (mood === 'happy') { ctx.fillStyle = P.mimoInk; ctx.arc(4.5, eyeY + 5.5, 3, 0.1, Math.PI - 0.1); ctx.closePath(); ctx.fill(); }
   else if (mood === 'scared' || o.jumping) { ctx.arc(4.5, eyeY + 6, mood === 'scared' ? 2.6 : 2, 0, Math.PI * 2); ctx.stroke(); }
   else if (mood === 'sleepy') { ctx.arc(4.5, eyeY + 6.5, 2.2, 0, Math.PI * 2); ctx.stroke(); }
@@ -5341,7 +5713,7 @@ function drawGhost() {
 }
 function drawPlayer() {
   const p = G.p;
-  if (G.state === 'dead') return;
+  if (G.state === 'dead' || p.hidden) return;
   let scale = funScale(), alpha = 1;
   if (p.invT > 0 && Math.sin(p.invT * 30) > 0) alpha = 0.35;
   if (G.state === 'win') { const k = Math.min(1, G.stateT / 0.55); scale *= 1 - k * 0.9; alpha = 1 - k; }
@@ -5355,6 +5727,20 @@ function drawPlayer() {
     look: p.vy < -50 ? -2 : p.vy > 100 ? 2 : 0, jumping: p.vy < -50, live: true,
     mood: p.mood || (beat ? 'happy' : null) || (p.idleT > 2.5 && p.idleT < 4 ? 'look' : null),
   };
+  if (G.L.motion && !g && !beat && !reduced() && G.state==='play') {
+    const speed=Math.min(1,Math.abs(p.vx)/RUN), phase=p.walkT;
+    const stride=p.grounded && !p.onIce ? speed : 0;
+    const flight=p.grounded ? 0 : Math.min(1,p.airT*12);
+    const tuck=flight*Math.max(0,Math.min(1,(240-p.vy)/420));
+    o.step=Math.sin(phase)*2.8*stride;
+    o.bob=(1-Math.cos(phase*2))*.78*stride;
+    o.paws=[-1,1].map(side=>{
+      const swing=side*p.facing, lift=Math.max(0,-swing*Math.cos(phase))*stride;
+      const front=swing>0;
+      return [side*6-side*o.step+swing*p.facing*flight*(front?1.2:.6),
+        -1.5-2.7*lift-tuck*(front?1.5:3.3),p.facing*(.25*lift+(front?-.26:.28)*tuck)];
+    });
+  }
   if (g && g.kind === 'dance') { const k = g.t * 9; o.bob = Math.abs(Math.sin(k)) * 6; o.step = Math.sin(k) * 4; o.facing = Math.sin(g.t * 4.5) > 0 ? 1 : -1; o.mood = 'happy'; o.sx = 1 + Math.sin(k * 2) * 0.05; o.sy = 1 - Math.sin(k * 2) * 0.05; }
   if (g && g.kind === 'juggle') o.mood = 'look';
   if (g && g.kind === 'hop') { o.bob = Math.abs(Math.sin(g.t * Math.PI * 3)) * 9; o.mood = 'happy'; }
@@ -5363,7 +5749,14 @@ function drawPlayer() {
   if (g && g.kind === 'selfie') o.mood = g.t > 0.6 && g.t < 1.2 ? 'happy' : 'look';
   if (G.mode === 'boss' && G.rewardHat) o.outfit = { ...progress.outfit, hat: G.rewardHat };
   const cx = p.x + p.w / 2, by = p.y + p.h;
-  drawMimo(cx, by, o);
+  if (EXT && EXT.posePlayer) extCall('posePlayer', o);
+  if(G.L.motion && !g && !beat && !reduced() && G.state==='play' &&
+      !o.roll && !o.swimming && !EXT?.holdPlayer && !EXT?.entryStep){
+    // what he looks at while he stands still: { weight, face, look, greet } or nothing
+    MimoMotion.apply(o,p,mimoAnimations.get(p),G.time,extCall('interest',cx,by)||null);
+  }
+  EXT?.visit?.doorPose(o);
+  drawMimo(cx, by + (o.lift || 0), o);
   if (g && g.kind === 'juggle') for (let i = 0; i < 3; i++) { const a = g.t * 5 + i * 2.09; drawMiniStar(cx + Math.cos(a) * 10 * scale, by - 32 * scale - Math.abs(Math.sin(a)) * 12, 3.4); }
   if (g && g.kind === 'selfie') { ctx.fillStyle = P.mimoInk; rr(cx + p.facing * 15 * scale - 3, by - 30 * scale, 6, 10, 1.5); ctx.fill(); }
 }
@@ -5393,20 +5786,22 @@ function drawParticles() {
   }
   ctx.globalAlpha = 1;
   ctx.font = '600 14px Fredoka, Nunito, sans-serif'; ctx.textAlign = 'center';
-  for (const f of G.floaters) { ctx.globalAlpha = 1 - f.life / f.max; ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y); }
+  ctx.lineJoin = 'round'; ctx.lineWidth = 2.5;
+  for (const f of G.floaters) { ctx.globalAlpha = Math.min(1, (f.max - f.life) / 0.45); ctx.strokeStyle = floatEdge(f.color); ctx.strokeText(f.text, f.x, f.y); ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y); }
+  ctx.lineJoin = 'miter';
   ctx.globalAlpha = 1;
 }
 function drawIntro() {
-  if (G.intro >= INTRO_TIME || G.mode === 'boss') return;
+  if (G.intro >= INTRO_TIME || G.mode === 'boss' || (EXT && EXT.intro === false)) return;
   const t = G.intro;
   const a = t < 0.3 ? t / 0.3 : t > INTRO_TIME - 0.4 ? (INTRO_TIME - t) / 0.4 : 1;
   const slide = reduced() ? 0 : (1 - Math.min(1, t / 0.4)) * -16;
   ctx.save(); ctx.translate(VIEW_W / 2, 44 + HUD_PAD + slide);
   ctx.textAlign = 'center';
   ctx.font = '600 22px Fredoka, Nunito, sans-serif';
-  const name = LEVELS[G.levelIndex].name; const tw = ctx.measureText(name).width + 48;
+  const name = levelDef(G.levelIndex).name; const tw = ctx.measureText(name).width + 48;
   ctx.fillStyle = P.card; ctx.globalAlpha = a * 0.92; rr(-tw / 2, -26, tw, 52, 26); ctx.fill(); ctx.globalAlpha = a;
-  ctx.fillStyle = P.muted; ctx.font = '700 11px Nunito, sans-serif'; ctx.fillText('L E V E L  ' + (G.levelIndex + 1), 0, -8);
+  ctx.fillStyle = P.muted; ctx.font = '700 11px Nunito, sans-serif'; ctx.fillText(isExtSlot(G.levelIndex) ? 'B O N U S L E V E L' : 'L E V E L  ' + (G.levelIndex + 1), 0, -8);
   ctx.fillStyle = P.fg; ctx.font = '600 22px Fredoka, Nunito, sans-serif'; ctx.fillText(name, 0, 16);
   ctx.restore();
 }
@@ -5419,7 +5814,7 @@ function touchHelpStart() {
   return TOUCH_HELP_TIME;
 }
 function drawTouchHint() {
-  if (!isTouchDevice() || G.touchHint <= 0 || G.overlay) return;
+  if (G.state === 'cine' || !isTouchDevice() || G.touchHint <= 0 || G.overlay) return;
   const a = Math.min(1, G.touchHint / 0.5), y = VIEW_H - 52, t = G.time;
   ctx.save(); ctx.textAlign = 'center'; ctx.font = '700 12px Nunito, sans-serif';
   // where the jump half begins
@@ -5456,16 +5851,23 @@ function render() {
   if (G.mode === 'bonus') { if (runMode) runMode.render(); else { ctx.fillStyle = P.skyTop; ctx.fillRect(0, 0, VIEW_W, VIEW_H); } return; }
   if (G.mode === 'dash') { if (dash) dash.render(); else { ctx.fillStyle = P.skyTop; ctx.fillRect(0, 0, VIEW_W, VIEW_H); } return; }
   if (!G.L) { ctx.fillStyle = P.skyTop; ctx.fillRect(0, 0, VIEW_W, VIEW_H); return; }
-  drawBackground();
+  if (G.state === 'cine' && extCall('drawFullscreen', ctx)) return;
+  if (EXT && EXT.drawBackground) extCall('drawBackground', ctx); else drawBackground();
   drawDisco();
   const sh = G.shake > 0 ? G.shake * 5 : 0;
   const ox = Math.round(G.cam.x) - (sh ? (Math.random() - 0.5) * sh * 2 : 0), oy = Math.round(G.cam.y) - (sh ? (Math.random() - 0.5) * sh * 2 : 0);
   const cz = camZoom();
-  ctx.save(); if (cz !== 1) ctx.scale(cz, cz); ctx.translate(-ox, -oy); if (G.mode === 'boss') bossView();
+  ctx.save(); if (cz !== 1) ctx.scale(cz, cz);
+  if (G.camZoom !== 1) { ctx.translate(VIEW_W / 2, VIEW_H / 2); ctx.scale(G.camZoom, G.camZoom); ctx.translate(-VIEW_W / 2, -VIEW_H / 2); }
+  ctx.translate(-ox, -oy); if (G.mode === 'boss') bossView();
   // world layers: back (behind the tiles), mid (its things, behind Mimo), front (over Mimo), over (screen space)
-  drawPollen(); wcall('draw', 'back', ctx); drawTiles(); drawItems(); drawMovers(); drawSnails(); drawFallingIcicles(); wcall('draw', 'mid', ctx); if (G.mode === 'boss') drawBoss(); drawGhost(); drawPlayer(); drawCompanion(); drawChase(); drawParticles(); wcall('draw', 'front', ctx); if (G.mode === 'boss') drawBossFront(); drawBubbles();
+  // an extension level draws the same layers itself, its 'mid' lies behind the items
+  if (EXT) extCall('draw', 'back', ctx); else { drawPollen(); wcall('draw', 'back', ctx); }
+  drawTiles(); if (EXT) extCall('draw', 'mid', ctx);
+  if (EXT) extCall('drawProps', ctx);
+  drawItems(); drawMovers(); drawSnails(); drawFallingIcicles(); if (!EXT) wcall('draw', 'mid', ctx); if (G.mode === 'boss') drawBoss(); drawGhost(); drawPlayer(); drawCompanion(); drawChase(); drawParticles(); if (EXT) extCall('draw', 'front', ctx); else wcall('draw', 'front', ctx); if (G.mode === 'boss') drawBossFront(); drawBubbles();
   ctx.restore();
-  wcall('draw', 'over', ctx);
+  if (EXT) extCall('draw', 'over', ctx); else wcall('draw', 'over', ctx); // screen space: light and darkness, signs
   if (G.flash > 0) { ctx.fillStyle = '#FFFFFF'; ctx.globalAlpha = G.flash * 0.75; ctx.fillRect(0, 0, VIEW_W, VIEW_H); ctx.globalAlpha = 1; }
   if (G.state === 'dead') { ctx.fillStyle = P.thorn; ctx.globalAlpha = 0.18 * Math.max(0, 1 - G.stateT / DEATH_TIME); ctx.fillRect(0, 0, VIEW_W, VIEW_H); ctx.globalAlpha = 1; }
   if (G.state === 'win') { ctx.fillStyle = P.doorGlow; ctx.globalAlpha = Math.min(0.6, Math.max(0, (G.stateT - winTime() + 0.7) / 0.7) * 0.6); ctx.fillRect(0, 0, VIEW_W, VIEW_H); ctx.globalAlpha = 1; }
@@ -5594,7 +5996,7 @@ requestAnimationFrame(frame);
 document.addEventListener('visibilitychange', () => { if (document.hidden && inGame() && !G.overlay && (G.state === 'play' || G.state === 'cine')) togglePause(); });
 
 // ---------- Overlays ----------
-const OVERLAYS = { menu: $('ovMenu'), levels: $('ovLevels'), settings: $('ovSettings'), shop: ovShop, win: ovWin, pause: ovPause, end: ovEnd, board: $('ovBoard'), ach: $('ovAch'), run: $('ovRun') };
+const OVERLAYS = { menu: $('ovMenu'), levels: $('ovLevels'), settings: $('ovSettings'), shop: ovShop, win: ovWin, pause: ovPause, end: ovEnd, board: $('ovBoard'), ach: $('ovAch'), run: $('ovRun'), ext: $('ovExt') };
 let navFrom = 'menu', previewRaf = 0;
 function showOverlay(name) {
   G.overlay = name; Music.duck(true);
@@ -5614,10 +6016,10 @@ function togglePause() {
   if (G.overlay) return;
   releaseAll();
   if (G.mode === 'bonus' && runMode) runMode.hold();
-  $('pauseText').textContent = G.mode === 'sky' ? 'Himmelsinseln · ' + fmtTime(sky ? sky.time : 0) : G.mode === 'bonus' ? 'Bonus · Sternenbahn' : G.mode === 'dash' ? (dashMode === 'endless' ? 'Sternenbahn · Endlos' : dashDaily ? 'Sternenbahn · Strecke des Tages' : 'Sternenbahn · Abenteuer') : G.mode === 'boss' ? 'Endgegner · ' + G.boss.def.name + ' · ' + fmtTime(G.levelTime) : 'Level ' + (G.levelIndex + 1) + ' · ' + LEVELS[G.levelIndex].name + ' · ' + fmtTime(G.levelTime);
+  $('pauseText').textContent = G.mode === 'sky' ? 'Himmelsinseln · ' + fmtTime(sky ? sky.time : 0) : G.mode === 'bonus' ? 'Bonus · Sternenbahn' : G.mode === 'dash' ? (dashMode === 'endless' ? 'Sternenbahn · Endlos' : dashDaily ? 'Sternenbahn · Strecke des Tages' : 'Sternenbahn · Abenteuer') : G.mode === 'boss' ? 'Endgegner · ' + G.boss.def.name + ' · ' + fmtTime(G.levelTime) : levelLabel(G.levelIndex) + ' · ' + fmtTime(G.levelTime);
   showOverlay('pause'); SFX.pause();
 }
-function goMenu() { keepAwake(false); leaveBoss(); stopSky(); stopRun(); stopDash(); Rumble.level(0); G.L = null; G.mode = 'level'; G.bonus = null; G.state = 'start'; skyMusic = null; Music.start(); hudLevel.textContent = 'Hauptmenü'; $('hudStats').hidden = true; hintEl.textContent = ''; showOverlay('menu'); }
+function goMenu() { keepAwake(false); extLeave(); leaveBoss(); stopSky(); stopRun(); stopDash(); Rumble.level(0); G.L = null; G.mode = 'level'; G.bonus = null; G.state = 'start'; skyMusic = null; Music.start(); setHudLevel('Hauptmenü'); $('hudStats').hidden = true; hintEl.textContent = ''; showOverlay('menu'); }
 function startLevel(i) { hideOverlays(); loadLevel(i); G.daily = false; updateHud(); }
 
 // animated Mimo on a square canvas (menu and wardrobe)
@@ -5671,6 +6073,7 @@ function renderMenu() {
   $('tileAch').textContent = achCount() + ' von ' + ACHIEVEMENTS.length;
   const flags = [progress.zen ? 'Zen' : null, assistOn() ? 'Hilfen an' : null, !progress.music && !progress.sfx ? 'Ton aus' : !progress.music ? 'Musik aus' : null].filter(Boolean);
   $('tileSettings').textContent = flags.length ? flags.join(' · ') : 'Ton, Steuerung, Hilfen';
+  extRenderTiles();
 }
 $('btnContinue').addEventListener('click', () => { audio(); startLevel(continueLevel()); });
 $('btnLevels').addEventListener('click', openLevels);
@@ -6599,7 +7002,7 @@ function gdSound(name) {
 function gdApi(t) {
   const pal = ms.pal;
   return {
-    GD, pal, now: ms.now, t, at: gdAt, hold: gdHold, inn: gdIn, ease: GARDEN.ease, view: ms.view, dogX: ms.dogX, dogY: ms.dogY == null ? GD.FRONT + 4 : ms.dogY, mimoX: ms.mimoX, lines: gdCompile().lines, dogMouth: gdDogMouth, REAR: GD_REAR,
+    GD, pal, now: ms.now, t, at: gdAt, hold: gdHold, inn: gdIn, ease: GARDEN.ease, view: ms.view, dogX: ms.dogX, dogY: ms.dogY == null ? GD.FRONT + 4 : ms.dogY, mimoX: ms.mimoX, lines: gdCompile().lines, other: ms.other, dark: ms.dark, dogMouth: gdDogMouth, REAR: GD_REAR,
     who: gdWho, head: gdHead, hand: gdHand, sound: gdSound, tapped: (who) => !!(ms.taps[who] && ms.now - ms.taps[who].at < 1.6),
     towel: (c, x, y, w, h, rot) => gdTowel(c, x, y, w, h, rot, pal), sausage: (c, x, y, rot) => gdSausage(c, x, y, rot, pal),
     pop: (c, text, x, y, k, rot, size, fill) => newsPopBase(c, text, x, y, k, rot, size * Math.min(1, 2.4 / ms.unitPx), { ink: pal.ink, pop: fill || '#FFFFFF' }),
@@ -6655,7 +7058,7 @@ function msStep(dt, t) {
 }
 function menuSceneFrame(now) {
   if (!ms) return;
-  if ($('ovMenu').hidden || splashCovers()) { ms.raf = 0; return; }
+  if ($('ovMenu').hidden || splashCovers() || giftCovers()) { ms.raf = 0; return; }
   // the canvas follows its box every frame: on a phone that turns, the resize event can come before the new layout
   menuSceneSize();
   const dt = Math.min(0.05, Math.max(0, (now - ms.last) / 1000)); ms.last = now;
@@ -6669,7 +7072,10 @@ function menuSceneRender(now, t, dt, stepDt) {
   const P = gdCompile();
   if (ms.dogX == null) ms.dogX = gdAt(P.x.dog, t);
   if (ms.mimoX == null) ms.mimoX = gdAt(P.x.mimo, t);
-  ms.pal = MS_PAL[darkTheme() ? 'dark' : 'light'];
+  // the other garden (it comes out of the parcel): its own colours, and its drawings between the ones here (gdPart)
+  const dark = darkTheme(), was = ms.other || null; ms.other = otherGarden(); if (was !== ms.other && ms.drawn && !reduced()) menuSceneMelt(); if (was && was !== ms.other && was.leave) was.leave(ms.cast);
+  ms.dark = dark; ms.pal = MS_PAL[dark ? 'dark' : 'light'];
+  if (ms.other) ms.pal = ms.other.pal(ms.pal, dark);
   if (ms.cast) msStep(stepDt || dt, t);
   drawMenuScene($('menuScene').getContext('2d'), t, ms.now, dt);
 }
@@ -6690,17 +7096,34 @@ function drawMenuScene(c, t, now, dt) {
   c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cw, ch);
   const cx = gdCamera(cw, s, t, dt), ox = cw / 2 - cx * s, oy = F.feet - 202 * s;
   ms.bands = [{ s, ox, oy, y0: 0, y1: ch }];
-  drawGdWorld(c, t, now, s, ox, oy, cx);
+  drawGdWorld(c, t, now, s, ox, oy, cx); ms.drawn = true;
+  if (ms.melt) { // the garden that was there before melts away
+    const k = 1 - (now - ms.melt.at) / 0.7, cv = ms.melt.cv;
+    if (k > 0 && cv.width === cw && cv.height === ch) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = Math.min(1, k); c.drawImage(cv, 0, 0); c.globalAlpha = 1; } else { cv.width = cv.height = 0; ms.melt = null; }
+  }
+}
+function menuSceneMelt() {
+  const from = $('menuScene'); if (!from.width) return;
+  const cv = document.createElement('canvas'); cv.width = from.width; cv.height = from.height; cv.getContext('2d').drawImage(from, 0, 0); ms.melt = { cv, at: ms.now };
+}
+// a drawing of the other garden at this place in the picture (nothing in the garden as it always was)
+function gdPart(name, c, t, now, s, cx, more) {
+  const g = ms.other; if (!g || typeof g[name] !== 'function') return false;
+  c.save();
+  try { return g[name](c, t, { x0: ms.view[0] - 3, x1: ms.view[1] + 3, y0: ms.sight[0], y1: ms.sight[1], s, cx, now, dark: ms.dark, still: reduced(), pal: ms.pal, GD, cast: ms.cast, ...more }) !== false; }
+  catch (e) { worldFail('Garten ' + name, e); return false; }
+  finally { c.restore(); }
 }
 function drawGdWorld(c, t, now, s, ox, oy, cx) {
   const pal = ms.pal, cw = c.canvas.width, ch = c.canvas.height;
   const X0 = -ox / s - 1, X1 = (cw - ox) / s + 1, Y0 = -oy / s - 1, Y1 = (ch - oy) / s + 1;
-  ms.view = [X0 + 3, X1 - 3];
-  const A = gdApi(t), re = () => c.setTransform(s, 0, 0, s, ox, oy);
+  ms.view = [X0 + 3, X1 - 3]; ms.sight = [Y0, Y1];
+  const A = gdApi(t), re = () => c.setTransform(s, 0, 0, s, ox, oy), part = (name, more) => gdPart(name, c, t, now, s, cx, more);
   re();
   const g = (y0, y1, a, b) => { const gr = c.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, a); gr.addColorStop(1, b); return gr; };
   // sky, sun, clouds, hills (the far things move a little slower than the garden: depth when the camera pans)
   c.fillStyle = g(Y0, 130, pal.skyTop, pal.skyBot); c.fillRect(X0, Y0, X1 - X0, 136 - Y0);
+  part('sky');
   const par = (f) => (cx - GD.W / 2) * f;
   c.fillStyle = pal.sun; c.globalAlpha = 0.45; c.beginPath(); c.arc(430 + par(0.7), 40, 26, 0, Math.PI * 2); c.fill(); c.globalAlpha = 1;
   c.beginPath(); c.arc(430 + par(0.7), 40, 16, 0, Math.PI * 2); c.fill();
@@ -6708,28 +7131,36 @@ function drawGdWorld(c, t, now, s, ox, oy, cx) {
   for (const [x0, y, r] of [[30, 34, 9], [200, 18, 7], [360, 56, 8], [520, 26, 9]]) { const x = x0 + par(0.5) + ((now * 2.5) % 600) - 60; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.arc(x + r * 1.2, y - r * 0.5, r * 1.1, 0, Math.PI * 2); c.arc(x + r * 2.4, y, r * 0.9, 0, Math.PI * 2); c.rect(x, y, r * 2.4, r * 0.9); c.fill(); }
   c.globalAlpha = 1;
   // world 5 is out: a small smoking volcano on the horizon (Fauch circles over it now and then), behind the hills
-  if (WORLDS[5] && window.MimoVolcano && window.MimoVolcano.gardenVolcano) { try { window.MimoVolcano.gardenVolcano(c, 262 + par(0.45), now, darkTheme()); } catch (e) { worldFail('Welt 5 Garten-Vulkan', e); } re(); }
+  if (!ms.other && WORLDS[5] && window.MimoVolcano && window.MimoVolcano.gardenVolcano) { try { window.MimoVolcano.gardenVolcano(c, 262 + par(0.45), now, darkTheme()); } catch (e) { worldFail('Welt 5 Garten-Vulkan', e); } re(); }
   c.fillStyle = pal.hill2; c.beginPath(); c.moveTo(X0, 136); for (let x = Math.floor(X0); x <= X1 + 6; x += 6) { const u = x - par(0.4); c.lineTo(x, 98 + Math.sin(u * 0.018) * 8 + Math.sin(u * 0.05) * 3); } c.lineTo(X1, 136); c.fill();
   c.fillStyle = pal.hill; c.beginPath(); c.moveTo(X0, 136); for (let x = Math.floor(X0); x <= X1 + 6; x += 6) { const u = x - par(0.2); c.lineTo(x, 110 + Math.sin(u * 0.026 + 1) * 6); } c.lineTo(X1, 136); c.fill();
+  part('back');
   // the fence, the tree, the string of lights
   const FY = 124;
   c.fillStyle = pal.fence; c.strokeStyle = pal.fenceInk; c.lineWidth = 0.8;
   c.fillRect(X0, FY - 6, X1 - X0, 4); c.fillRect(X0, FY + 6, X1 - X0, 4);
   for (let x = Math.floor((X0 - 10) / 14) * 14; x < X1 + 14; x += 14) { c.beginPath(); c.moveTo(x - 4, FY + 22); c.lineTo(x - 4, FY - 10); c.lineTo(x, FY - 14); c.lineTo(x + 4, FY - 10); c.lineTo(x + 4, FY + 22); c.closePath(); c.fill(); c.stroke(); }
+  if (!part('tree')) {
   c.fillStyle = pal.trunk; c.fillRect(20, 66, 10, 90);
   c.fillStyle = pal.leaf2; for (const [x, y, r] of [[8, 62, 22], [42, 58, 22], [25, 40, 24]]) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); }
   c.fillStyle = pal.leaf; for (const [x, y, r] of [[14, 54, 16], [38, 46, 15], [26, 32, 15]]) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); }
+  }
+  if (!part('lights')) {
   c.strokeStyle = pal.wire; c.lineWidth = 0.7; c.beginPath();
   const lamp = (k) => [36 + (GD.W + 40 - 36) * k, 64 + Math.sin(k * Math.PI * 4) * 9 + k * 6];
   for (let i = 0; i <= 60; i++) { const [x, y] = lamp(i / 60); if (!i) c.moveTo(x, y); else c.lineTo(x, y); }
   c.stroke();
   for (let i = 1; i < 36; i++) { const [x, y] = lamp(i / 36); c.fillStyle = pal.bulbs[i % 4]; c.globalAlpha = 0.75 + 0.25 * Math.sin(now * 3 + i); c.beginPath(); c.ellipse(x, y + 3, 2, 2.6, 0, 0, Math.PI * 2); c.fill(); }
   c.globalAlpha = 1;
+  }
+  part('mid');
   // the lawn with flowers
   c.fillStyle = g(138, Y1, pal.lawn, pal.lawnLow); c.fillRect(X0, 138, X1 - X0, Y1 - 138);
+  if (!part('lawn')) {
   c.strokeStyle = pal.blade; c.lineWidth = 0.9; c.lineCap = 'round';
   for (let i = 0; i < 160; i++) { const x = ((i * 97 + 13) % 760) - 100, y = 142 + ((i * 41) % 90); if (x < X0 - 4 || x > X1 + 4) continue; c.beginPath(); c.moveTo(x, y); c.lineTo(x - 1, y - 3); c.moveTo(x + 1.5, y); c.lineTo(x + 2.5, y - 2.6); c.stroke(); }
   for (let i = 0; i < 30; i++) { const x = ((i * 131 + 40) % 760) - 100, y = 196 + ((i * 29) % 30); c.fillStyle = pal.flower[i % 3]; c.beginPath(); c.arc(x, y, 1.6, 0, Math.PI * 2); c.fill(); }
+  }
   // the table with the salad, the sandbox, the grill; then what the acts put on the ground
   const T = GD.TABLE;
   c.fillStyle = pal.woodInk; c.fillRect(T.x - 22, T.y - 18, 3, 18); c.fillRect(T.x + 19, T.y - 18, 3, 18);
@@ -6738,6 +7169,7 @@ function drawGdWorld(c, t, now, s, ox, oy, cx) {
   drawGdSandbox(c, pal);
   const grilled = gdHooks('grill', t, A);
   drawGdGrill(c, t, now, pal, now - ms.flare < 1.2 ? 1 - (now - ms.flare) / 1.2 : 0, grilled.length ? grilled[grilled.length - 1] : 3);
+  part('things');
   for (const a of GARDEN.acts) if (a.back) { a.back(c, t, A); re(); }
   // everyone, back to front; an act may draw a person itself (in a hole, fallen over) or something on top
   const order = [...(ms.cast || [])].filter((k) => k.p).sort((a, b) => a.y - b.y);
@@ -6767,19 +7199,22 @@ function drawGdWorld(c, t, now, s, ox, oy, cx) {
     const saved = ctx; ctx = c;
     c.save(); c.translate(ms.mimoX, GD.FRONT + 4 - hop); c.scale(1.3, 1.3);
     drawMimo(0, 0, { facing: face, mood: mo.mood || (hop > 1 ? 'happy' : null), sx: hop > 1 ? 0.94 : 1, sy: hop > 1 ? 1.06 : 1, breathe: Math.sin(now * 3) * 0.025, blink: (now % 3.7) > 3.55 ? 0.12 : 1 });
+    part('mimo', { facing: face });
     c.restore(); ctx = saved;
     re();
   }
   for (const a of GARDEN.acts) if (a.front) { a.front(c, t, A); re(); }
   // the gull on its post
   drawMsGull(c, GD.POST.x, GD.POST.y, now, false, -1, !!ms.taps.gull && now - ms.taps.gull.at < 0.6);
+  drawGdGift(c, X0, X1, now, dtGift(now)); re();
+  part('front');
   // a tall screen has sky to spare: leaves of the garden's trees hang in from the top with a string of bunting
-  if (Y0 < 30) drawGdCanopy(c, X0, X1, Y0, now, pal, Math.max(0, 40 - Y0));
+  if (Y0 < 30 && !part('canopy')) drawGdCanopy(c, X0, X1, Y0, now, pal, Math.max(0, 40 - Y0));
   // comic words and speech bubbles
   for (const a of GARDEN.acts) if (a.talk) { a.talk(c, t, A); re(); }
   const flare = now - ms.flare < 1.2 ? 1 - (now - ms.flare) / 1.2 : 0;
   if (flare) A.pop(c, 'Fauch!', GD.GRILL.x - 4, GD.GRILL.y - 46, 1 - flare, -0.1, 13, '#FFE08F');
-  for (const [a, who, text, dur, quiet] of P.lines) if (t >= a && t < a + dur) drawMsBubble(c, who, text, pal, t - a, dur, quiet);
+  for (const [a, who, text, dur, quiet] of P.lines) if (t >= a && t < a + dur) drawMsBubble(c, who, ms.other && ms.other.say ? ms.other.say(text) : text, pal, t - a, dur, quiet);
   for (const [who, b] of Object.entries(ms.taps)) if (now - b.at < 1.8) drawMsBubble(c, who, b.text, pal, now - b.at, 1.8);
   c.setTransform(1, 0, 0, 1, 0, 0);
 }
@@ -6874,6 +7309,253 @@ function drawMsBubble(c, who, text, pal, k, dur, quiet) {
   c.fillStyle = quiet ? pal.z : pal.ink; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, bx + w / 2, ay - 5 - h / 2 + 0.5);
   c.restore();
 }
+// ---------- the parcel in the garden ----------
+// A small locked parcel stands on the lawn. A tap asks for a code; the right one opens it for good on this device
+// (progress.gift.open). What is inside comes from outside this file: window.MimoGift, brought by GIFT.
+//   GIFT.tryCode(text) -> Promise<'ok' | 'wrong' | 'offline' | 'error'>   checks, loads, remembers
+//   GIFT.isOpen()      opened on this device      GIFT.ready   Promise: the contents of an opened parcel are loaded
+//   GIFT.onProgress(fn)   how far the loading is, 0..1; returns a function that stops listening
+//   GIFT.detail        after 'error': 'storage', 'browser' or a short text for the console
+//   MimoGift.reveal(host, done, { calm }) -> { ready, start(), stop() }   the picture that comes out; done('play' | 'menu')
+//   MimoGift.garden = { pal(pal, dark), say(text), and drawings by name, see gdPart }   the other garden
+// While the parcel is being opened the garden behind stays as it was; it changes once the light covers everything.
+let giftOpening = false, giftShow = null, giftRun = 0;
+const giftIsOpen = () => GIFT.isOpen() && !giftOpening;
+const giftCovers = () => !!(giftShow && giftShow.covered);
+function otherGarden() { return giftIsOpen() && progress.gift.winter && window.MimoGift && window.MimoGift.garden || null; }
+
+// The drawing: origin at the middle of the bottom edge, about 19 wide and 21 high.
+// o: lid 0..1 (lifted off), ajar (stands open: the lid lies askew and light comes out), lock 0..1 (fallen off), bow 0..1 (untied), now, dark
+const PARCEL = {
+  light: { box: ['#A793E0', '#8471C4'], lid: ['#B9A7EB', '#9582D3'], ink: '#56468C', band: ['#FBDD8B', '#E9B64C'], bandInk: '#A97A23', dot: 'rgba(255,255,255,.42)', lock: ['#FFE39A', '#DFA23A'], lockInk: '#80571A', steel: '#EDEAF6', in: '#4A3A78' },
+  dark: { box: ['#8272BE', '#65559F'], lid: ['#9484CE', '#7464B0'], ink: '#33294F', band: ['#F0CD76', '#D09C3C'], bandInk: '#7E5A1C', dot: 'rgba(255,255,255,.28)', lock: ['#F7D689', '#C98F33'], lockInk: '#5E3F14', steel: '#CFCBE0', in: '#33294F' },
+};
+function starPath(c, x, y, r, rot) { c.beginPath(); for (let i = 0; i < 10; i++) { const a = rot + i * Math.PI / 5, q = i % 2 ? r * 0.45 : r; c.lineTo(x + Math.sin(a) * q, y - Math.cos(a) * q); } c.closePath(); }
+function drawParcel(c, o) {
+  const p = PARCEL[o.dark ? 'dark' : 'light'], open = o.ajar ? 0.2 : o.lid || 0, now = o.now || 0, tau = Math.PI * 2;
+  const grad = (y0, y1, [a, b]) => { const g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, a); g.addColorStop(1, b); return g; };
+  c.save(); c.lineJoin = c.lineCap = 'round'; c.lineWidth = 0.65;
+  if (open > 0) { // the opening, and the light that comes out of it
+    c.fillStyle = p.in; c.beginPath(); c.moveTo(-8.2, -11.8); c.lineTo(-7.2, -14); c.lineTo(7.2, -14); c.lineTo(8.2, -11.8); c.closePath(); c.fill();
+    const k = Math.min(1, open * 1.6);
+    if (o.ajar) { c.save(); c.translate(0, -13); c.scale(1, 0.72); const g = c.createRadialGradient(0, 0, 0, 0, 0, 14); g.addColorStop(0, 'rgba(255,236,168,.8)'); g.addColorStop(0.45, 'rgba(255,230,150,.32)'); g.addColorStop(1, 'rgba(255,226,140,0)'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, 14, 0, tau); c.fill(); c.restore(); }
+    else {
+      const h = 10 + 26 * open, g = c.createLinearGradient(0, -11.6, 0, -12 - h); g.addColorStop(0, 'rgba(255,240,178,' + 0.95 * k + ')'); g.addColorStop(1, 'rgba(255,226,140,0)'); c.fillStyle = g;
+      c.beginPath(); c.moveTo(-7.6, -11.8); c.lineTo(-7.6 - h * 0.32, -12 - h); c.lineTo(7.6 + h * 0.32, -12 - h); c.lineTo(7.6, -11.8); c.closePath(); c.fill();
+    }
+  }
+  c.fillStyle = grad(-12, 0, p.box); c.strokeStyle = p.ink; c.beginPath(); c.roundRect(-8.5, -12, 17, 12, 1.1); c.fill();
+  c.save(); c.clip();
+  c.fillStyle = p.dot; for (const [x, y, r] of [[-6.2, -8.4, 0.75], [-4, -3.6, 0.95], [-6.9, -1.6, 0.6], [4.2, -8.8, 0.95], [6.6, -5.4, 0.7], [4.1, -1.9, 0.7]]) { starPath(c, x, y, r, x); c.fill(); }
+  c.fillStyle = 'rgba(48,30,96,.16)'; c.fillRect(-9, -12, 18, 1.5); c.fillRect(6.9, -12, 2, 12);
+  c.fillStyle = grad(-12, 0, p.band); c.fillRect(-1.8, -12, 3.6, 12); c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(-1.3, -12, 0.7, 12);
+  c.restore(); c.strokeStyle = p.bandInk; c.lineWidth = 0.35; c.beginPath(); c.moveTo(-1.8, -11.8); c.lineTo(-1.8, -0.3); c.moveTo(1.8, -11.8); c.lineTo(1.8, -0.3); c.stroke();
+  c.strokeStyle = p.ink; c.lineWidth = 0.65; c.beginPath(); c.roundRect(-8.5, -12, 17, 12, 1.1); c.stroke();
+  // the lid with the bow
+  c.save();
+  if (o.ajar) { c.translate(-8.6, -12.2); c.rotate(-0.15); c.translate(8.6, 12.2); }
+  else if (open) { const e = open * open * (3 - 2 * open); c.translate(e * 17, -e * 19 + Math.max(0, open - 0.6) * 10); c.translate(0, -14); c.rotate(e * 0.95); c.translate(0, 14); }
+  c.fillStyle = grad(-15.8, -11.7, p.lid); c.beginPath(); c.roundRect(-9.6, -15.8, 19.2, 4.2, 1.2); c.fill(); c.stroke();
+  c.fillStyle = 'rgba(255,255,255,.28)'; c.beginPath(); c.roundRect(-8.8, -15.2, 17.6, 0.9, 0.45); c.fill();
+  c.fillStyle = grad(-15.8, -11.7, p.band); c.fillRect(-1.8, -15.5, 3.6, 3.6); c.strokeStyle = p.bandInk; c.lineWidth = 0.35; c.beginPath(); c.moveTo(-1.8, -15.5); c.lineTo(-1.8, -11.9); c.moveTo(1.8, -15.5); c.lineTo(1.8, -11.9); c.stroke();
+  const u = o.bow || 0; c.lineWidth = 0.55;
+  for (const s of [-1, 1]) { // the tails, then the loops; untying lets the loops shrink and the tails hang down
+    c.fillStyle = p.band[1]; c.beginPath(); c.moveTo(0, -16.4); c.quadraticCurveTo(s * (3.4 + u), -16.6, s * (5.6 + u * 2), -14.4 + u * 3.4); c.lineTo(s * (4.6 + u * 2), -13.5 + u * 3.6); c.lineTo(s * (3.4 + u * 1.4), -14.2 + u * 3); c.quadraticCurveTo(s * 1.8, -15.4, 0, -15.6); c.closePath(); c.fill(); c.stroke();
+    if (u < 1) { const l = 1 - u; c.fillStyle = grad(-21, -16, p.band); c.beginPath(); c.moveTo(0, -16.4); c.bezierCurveTo(s * 1.6 * l, -16.4 - 5.6 * l, s * 7.6 * l, -16.4 - 5.2 * l, s * 6.7 * l, -16.4 - 1.5 * l); c.bezierCurveTo(s * 6.1 * l, -16.4 + 0.9 * l, s * 2 * l, -16.1, 0, -16.4); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = p.bandInk; c.globalAlpha = 0.4; c.beginPath(); c.ellipse(s * 4.1 * l, -16.4 - 2.2 * l, 1.5 * l, 0.75 * l, s * -0.35, 0, tau); c.fill(); c.globalAlpha = 1; }
+  }
+  c.fillStyle = p.band[0]; c.beginPath(); c.roundRect(-1.3, -17.4, 2.6, 2.3, 0.9); c.fill(); c.stroke();
+  c.restore();
+  // the little lock on the ribbon
+  const f = o.ajar ? 1 : o.lock || 0;
+  if (f < 1) {
+    c.save(); c.translate(f * 3, -5.4 + f * f * 9); c.rotate(f * 1.1); c.globalAlpha = 1 - Math.max(0, f - 0.6) / 0.4;
+    c.strokeStyle = p.lockInk; c.lineWidth = 1.5; const up = f > 0 ? 1 : 0; c.beginPath(); c.moveTo(-1.5, -1 - up); c.lineTo(-1.5, -2.2 - up); c.arc(0, -2.2 - up, 1.5, Math.PI, 0); if (!up) c.lineTo(1.5, -1); c.stroke(); c.strokeStyle = p.steel; c.lineWidth = 0.75; c.stroke();
+    c.fillStyle = grad(-1.6, 2.6, p.lock); c.strokeStyle = p.lockInk; c.lineWidth = 0.5; c.beginPath(); c.roundRect(-2.7, -1.5, 5.4, 4.1, 0.9); c.fill(); c.stroke();
+    c.fillStyle = p.lockInk; c.beginPath(); c.arc(0, 0.1, 0.62, 0, tau); c.fill(); c.fillRect(-0.28, 0.1, 0.56, 1.35);
+    c.restore();
+  }
+  if (o.ajar) for (let i = 0; i < 4; i++) { // small stars rise out of the gap
+    const k = (now * 0.28 + i / 4) % 1, x = 4.5 + Math.sin(i * 2.4 + k * 4) * 3.2, a = Math.sin(k * Math.PI);
+    c.globalAlpha = a * 0.95; c.fillStyle = o.dark ? '#FFE08F' : '#F0B53E'; starPath(c, x, -14.6 - k * 9, 0.9 + a * 0.5, now + i); c.fill();
+  }
+  c.restore();
+}
+
+// In the garden: at home on the free lawn before the table. A phone held upright sees only a part of the garden; when the
+// camera drives on, the parcel hops along at the edge of the picture, so it can always be tapped.
+const GIFT_AT = { x: 194, y: 199, half: 9.5, top: 21, edge: 15 }, GIFT_SHAKE = 9, GIFT_SHAKES = 0.95;
+function drawGdGift(c, X0, X1, now, dt) {
+  const home = GIFT_AT, x = Math.max(X0 + home.edge, Math.min(X1 - home.edge, home.x)), last = ms.giftX == null ? x : ms.giftX, still = reduced();
+  const speed = Math.abs(x - last) / Math.max(dt, 1 / 120); ms.giftX = x;
+  // hops while the picture moves on, wags now and then while it stands
+  ms.giftHop = Math.max(0, Math.min(1, (ms.giftHop || 0) + (speed > 2.5 && speed < 400 ? dt * 5 : -dt * 4)));
+  const hop = still ? 0 : ms.giftHop * Math.abs(Math.sin(x * 0.34)) * 4.5, k = (now % GIFT_SHAKE) / GIFT_SHAKES, wag = still || hop || giftIsOpen() || k > 1 ? 0 : Math.sin(k * Math.PI) * Math.sin(k * Math.PI * 7);
+  c.fillStyle = 'rgba(30,24,60,' + (0.2 - hop * 0.02) + ')'; c.beginPath(); c.ellipse(x + 0.6, home.y, 10.5 - hop * 0.5, 1.7, 0, 0, Math.PI * 2); c.fill();
+  c.save(); c.translate(x, home.y - hop - Math.abs(wag) * 0.7); c.rotate(wag * 0.07 + (hop ? Math.sin(x * 0.34) * 0.05 : 0));
+  drawParcel(c, { ajar: giftIsOpen(), now: still ? 1.2 : now, dark: darkTheme() }); c.restore();
+  giftPlace(x);
+}
+let giftDrawn = 0;
+function dtGift(now) { const dt = Math.min(0.05, Math.max(0, now - giftDrawn)); giftDrawn = now; return dt; }
+// the button over the drawing: at least a thumb wide, never over the play button below it
+function giftPlace(x) {
+  const b = ms.bands[0], u = ms.unitPx, k = b.s / u, foot = (b.oy + GIFT_AT.y * b.s) / k, W = Math.max(48, GIFT_AT.half * 2 * u + 8), low = foot + 5, H = Math.max(48, GIFT_AT.top * u + 10);
+  const at = [Math.round((b.ox + x * b.s) / k - W / 2), Math.round(low - H), Math.round(W), Math.round(H)].join(' ');
+  if (at === ms.giftAt) return;
+  ms.giftAt = at; const [l, t, w, h] = at.split(' '), el = $('btnGift').style; el.transform = 'translate(' + l + 'px,' + t + 'px)'; el.width = w + 'px'; el.height = h + 'px';
+}
+function giftLabel() { $('btnGift').setAttribute('aria-label', giftIsOpen() ? 'Geöffnetes Geschenk im Garten, noch einmal ansehen' : 'Verschlossenes Geschenk im Garten'); }
+$('btnGift').addEventListener('click', () => { audio(); if (giftIsOpen()) unwrap({ again: true }); else openGift(); });
+
+// ---- the card that asks for the code ----
+const ovGift = $('ovGift'), giftCv = $('giftScene'), giftInput = $('giftCode');
+const GIFT_WRONG = ['Der Code passt noch nicht.', 'Das Schloss bewegt sich nicht.', 'Fast? Nein, doch nicht.', 'Mimo schüttelt den Kopf.'];
+let giftRaf = 0, giftNo = -9, giftT0 = 0, giftBusy = false;
+const giftCardOpen = () => !ovGift.hidden;
+const giftSay = (text) => { $('giftMsg').textContent = text; };
+function openGift() {
+  if (giftCardOpen() || giftShow) return;
+  ovGift.classList.remove('gone'); ovGift.hidden = false; giftInput.value = ''; giftSay(''); giftSetBusy(false); giftT0 = performance.now(); giftNo = -9; giftFit(); giftFrame(); SFX.ui();
+  // a keyboard on the screen should not jump up by itself; with a real one the field is ready at once
+  (isTouchDevice() ? $('giftCard') : giftInput).focus({ preventScroll: true });
+}
+function closeGift() {
+  if (!giftCardOpen()) return;
+  giftRun++; giftInput.blur(); ovGift.hidden = true; cancelAnimationFrame(giftRaf); giftRaf = 0; giftSetBusy(false);
+  $('btnGift').focus({ preventScroll: true });
+}
+function giftSetBusy(on) {
+  giftBusy = on; giftInput.readOnly = on; $('btnGiftOpen').disabled = on;
+  $('giftBar').classList.toggle('on', on); if (!on) giftProgress(0);
+}
+function giftProgress(k) { $('giftBar').firstElementChild.style.transform = 'translateX(' + (Math.max(0.04, Math.min(1, k)) * 100 - 100) + '%)'; $('giftBar').setAttribute('aria-valuenow', String(Math.round(k * 100))); }
+queueMicrotask(() => GIFT.onProgress((k) => { if (giftBusy) giftProgress(k); }));   // (GIFT may stand further down in this file)
+const giftHint = (r) => (r === 'offline' ? 'Dafür brauchst du kurz Internet. Verbinde dich und versuche es noch einmal.'
+  : GIFT.detail === 'storage' ? 'Auf diesem Gerät ist nicht genug Platz frei, um das Geschenk zu öffnen.' : GIFT.detail === 'browser' ? 'Dieser Browser kann das Geschenk nicht öffnen. Versuche es mit einem neueren.' : 'Das hat gerade nicht geklappt. Versuche es gleich noch einmal.');
+async function giftSubmit() {
+  if (giftBusy) return;
+  if (!giftInput.value.trim()) { giftSay('Gib zuerst den Code ein.'); giftInput.focus({ preventScroll: true }); return; }
+  const run = ++giftRun; audio(); giftSetBusy(true); giftSay('Einen Moment …'); giftOpening = true;
+  let r = 'error'; try { r = await GIFT.tryCode(giftInput.value); } catch (e) { console.error('Geschenk', e); }
+  if (run !== giftRun) { giftOpening = false; giftLabel(); return; }   // the card was closed meanwhile
+  if (r === 'ok') { giftProgress(1); const at = giftCv.getBoundingClientRect(); giftInput.blur(); unwrap({ from: [at.left + at.width / 2, at.top + at.height * 0.84, giftScale(at.width, at.height)] }); return; }
+  giftOpening = false; giftSetBusy(false); SFX.pause();
+  if (r === 'wrong') { giftNo = performance.now() / 1000; giftSay(pick(GIFT_WRONG)); giftInput.select(); } else giftSay(giftHint(r));
+}
+$('giftCard').addEventListener('submit', (e) => { e.preventDefault(); giftSubmit(); });
+$('btnGiftClose').addEventListener('click', closeGift);
+ovGift.addEventListener('click', (e) => { if (e.target === ovGift) closeGift(); });
+giftInput.addEventListener('input', () => { if ($('giftMsg').textContent) giftSay(''); });
+// the keyboard of a phone takes the lower part of the screen: the card moves into what is left
+function giftFit() {
+  if (!giftCardOpen()) return;
+  const v = window.visualViewport, box = ovGift.getBoundingClientRect(), room = v ? v.height : box.height, up = !!v && room < box.height - 80;
+  const top = up ? Math.max(0, Math.round(v.offsetTop - box.top)) : 0;
+  ovGift.style.setProperty('--gift-top', top + 'px'); ovGift.style.setProperty('--gift-low', (up ? Math.max(0, Math.round(box.height - top - room)) : 0) + 'px'); ovGift.classList.toggle('up', up);
+  ovGift.classList.toggle('tight', room < 300 || ((up || box.width < 480) && room < 430)); if (reduced()) giftFrame();
+}
+if (window.visualViewport) { window.visualViewport.addEventListener('resize', giftFit); window.visualViewport.addEventListener('scroll', giftFit); }
+window.addEventListener('resize', giftFit);
+const giftScale = (w, h) => Math.min(h / 28, w / 46);
+function giftFrame() {
+  cancelAnimationFrame(giftRaf); if (!giftCardOpen()) return;
+  const r = giftCv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1), w = Math.round(r.width * d), h = Math.round(r.height * d), c = giftCv.getContext('2d'), now = performance.now() / 1000;
+  if (w && h) {
+    if (giftCv.width !== w || giftCv.height !== h) { giftCv.width = w; giftCv.height = h; }
+    const t = reduced() ? 1.4 : now - giftT0 / 1000, dark = darkTheme(), no = now - giftNo, s = giftScale(w, h), foot = h * 0.84;
+    const g = c.createRadialGradient(w / 2, h * 0.55, 0, w / 2, h * 0.55, w * 0.62); g.addColorStop(0, dark ? '#54497C' : '#FFFFFF'); g.addColorStop(1, dark ? '#342C50' : '#D9CFF2'); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    c.fillStyle = dark ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.9)'; for (let i = 0; i < 12; i++) { const a = i * 2.4, q = 0.24 + (i % 4) * 0.085; starPath(c, w / 2 + Math.cos(a) * q * w, h * 0.46 + Math.sin(a) * q * h * 0.95, s * (0.7 + (i % 3) * 0.35) * (1 + 0.18 * Math.sin(t * 1.6 + i)), i + t * 0.1); c.fill(); }
+    // shakes its head at a wrong code, trembles while the lock is being tried
+    const shake = no < 0.5 && !reduced() ? Math.sin(no * 38) * (1 - no / 0.5) * 1.3 : 0, wag = reduced() ? 0 : giftBusy ? Math.sin(t * 22) * 0.02 : Math.max(0, Math.sin(t * 1.25) - 0.8) * 5 * Math.sin(t * 17) * 0.045;
+    c.setTransform(s, 0, 0, s, w / 2 + shake * s, foot);
+    c.fillStyle = dark ? 'rgba(16,10,34,.42)' : 'rgba(74,56,130,.2)'; c.beginPath(); c.ellipse(0.4, 0, 11.6, 1.8, 0, 0, Math.PI * 2); c.fill();
+    c.rotate(wag); drawParcel(c, { dark, now: t });
+  }
+  if (!reduced()) giftRaf = requestAnimationFrame(giftFrame);
+}
+
+// ---- it opens: the parcel comes to the middle, the lock falls, the lid flies, the light covers everything; then the picture ----
+const UNWRAP = { come: 0.55, lock: 1.05, bow: 1.35, lid: 1.6, light: 2.05, full: 2.5 };   // seconds
+function unwrap({ from, again } = {}) {
+  if (giftShow || !window.MimoGift || !window.MimoGift.reveal) { giftOpening = false; return; }
+  const el = $('giftShow'), u = again && ms && ms.giftAt ? ms.giftAt.split(' ').map(Number) : null, r = $('ovMenu').getBoundingClientRect();
+  if (u) from = [r.left + u[0] + u[2] / 2, r.top + u[1] + u[3] - 5, ms.unitPx];
+  giftShow = { from: from || null, t0: performance.now(), again: !!again, covered: false, raf: 0, played: 0, show: null, bits: [] };
+  $('giftLight').classList.remove('on'); $('giftHost').textContent = ''; el.hidden = false; ovGift.classList.add('gone');
+  if (reduced()) { $('giftLight').classList.add('on'); setTimeout(giftReveal, 460); } else giftShow.raf = requestAnimationFrame(unwrapFrame);
+}
+function unwrapFrame(now) {
+  const S = giftShow; if (!S || S.covered) return;
+  S.raf = requestAnimationFrame(unwrapFrame);
+  // seen before: no lock and no bow any more, the lid goes off at once
+  const t = S.again ? UNWRAP.bow + 0.05 + (now - S.t0) / 1000 * 0.95 : (now - S.t0) / 1000, cv = $('giftStage'), d = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight, c = cv.getContext('2d');
+  if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
+  const io = (a, b) => { const k = Math.max(0, Math.min(1, (t - a) / (b - a))); return k * k * (3 - 2 * k); }, lin = (a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+  const go = S.again ? Math.min(1, (now - S.t0) / 380) : io(0, UNWRAP.come), big = Math.min(W / 34, H / 38), from = S.from || [W / 2, H * 0.62, big * 0.6], to = [W / 2, H * 0.66, big], at = from.map((v, i) => v + (to[i] - v) * go * (2 - go));
+  c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H); c.fillStyle = 'rgba(38,28,66,' + 0.78 * Math.min(1, go * 1.3) + ')'; c.fillRect(0, 0, W, H);
+  const lid = lin(UNWRAP.lid, UNWRAP.lid + 0.75), glow = io(UNWRAP.lid, UNWRAP.light + 0.2), mid = at[1] - 13 * at[2];
+  if (glow) { // rays turn slowly behind the parcel
+    const R = Math.hypot(W, H), g = c.createRadialGradient(at[0], mid, 0, at[0], mid, R * 0.6); g.addColorStop(0, 'rgba(255,236,170,' + 0.9 * glow + ')'); g.addColorStop(1, 'rgba(255,210,120,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.fillStyle = 'rgba(255,246,208,' + 0.3 * glow + ')'; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6 + t * 0.35; c.beginPath(); c.moveTo(at[0], mid); c.lineTo(at[0] + Math.cos(a - 0.09) * R, mid + Math.sin(a - 0.09) * R); c.lineTo(at[0] + Math.cos(a + 0.09) * R, mid + Math.sin(a + 0.09) * R); c.fill(); }
+  }
+  // it trembles more and more, ducks before the lid flies
+  const heat = S.again ? 0 : io(0.5, UNWRAP.lid), duck = Math.sin(lin(UNWRAP.lid - 0.16, UNWRAP.lid + 0.1) * Math.PI) * 0.1, wag = lid ? 0 : Math.sin(t * 34) * 0.045 * heat;
+  c.save(); c.translate(at[0], at[1]); c.scale(at[2] * (1 + duck), at[2] * (1 - duck)); c.fillStyle = 'rgba(12,6,30,.35)'; c.beginPath(); c.ellipse(0.4, 0, 11.4, 1.7, 0, 0, Math.PI * 2); c.fill(); c.rotate(wag);
+  drawParcel(c, { now: t, dark: false, lock: S.again ? 1 : lin(UNWRAP.lock, UNWRAP.lock + 0.35), bow: S.again ? 0 : io(UNWRAP.bow, UNWRAP.bow + 0.28), lid }); c.restore();
+  if (lid) for (let i = 0; i < 34; i++) { // stars spray out of it
+    const a = -Math.PI / 2 + Math.sin(i * 12.9) * 0.95, v = (0.55 + (i * 37 % 17) / 17 * 0.65) * H, q = t - UNWRAP.lid - (i % 5) * 0.035; if (q <= 0) continue;
+    c.globalAlpha = Math.min(1, q * 6); c.fillStyle = ['#FFFFFF', '#FFE49A', '#F8B9C8', '#C9BBF4'][i % 4]; starPath(c, at[0] + Math.cos(a) * v * q, mid + Math.sin(a) * v * q + H * 0.42 * q * q, at[2] * (0.5 + (i % 3) * 0.28), i + q * 3); c.fill();
+  }
+  c.globalAlpha = 1;
+  const cue = (n, when, fn) => { if (S.played < n && t >= when) { S.played = n; fn(); } };
+  if (!S.again) cue(1, UNWRAP.lock, () => SFX.key()); cue(2, UNWRAP.bow, () => SFX.best()); cue(3, UNWRAP.light, () => $('giftLight').classList.add('on'));
+  if (t >= UNWRAP.full) giftReveal();
+}
+// the light covers the screen: the card and the old garden are put away, the picture gets ready behind it
+async function giftReveal() {
+  const S = giftShow; if (!S || S.covered) return;
+  S.covered = true; cancelAnimationFrame(S.raf); $('giftStage').width = $('giftStage').height = 0; menuSceneHold();
+  ovGift.hidden = true; cancelAnimationFrame(giftRaf); giftRaf = 0; giftSetBusy(false); giftOpening = false; giftLabel(); if (ms) ms.giftX = null;
+  try {
+    S.show = window.MimoGift.reveal($('giftHost'), giftLeave, { calm: reduced() });
+    await S.show.ready;
+  } catch (e) { console.error('Geschenk', e); if (S.show) S.show.stop(); giftLeave('menu'); toast('Das Geschenk ist offen', 'Das Bild dazu konnte gerade nicht geladen werden.'); return; }
+  if (giftShow !== S) return;
+  S.show.start(); $('giftLight').classList.remove('on');
+}
+// back through the light: into the level or into the menu
+function giftLeave(how) {
+  const S = giftShow; if (!S) return;
+  const light = $('giftLight'), level = Object.values(EXT_LEVELS).find((d) => d.ext === window.MimoGift.level);
+  light.style.transition = 'none'; light.classList.add('on'); void light.offsetWidth; light.style.transition = '';
+  giftShow = null; $('giftHost').textContent = '';
+  if (how === 'play' && level) openExtLevel(level.slot); else { showOverlay('menu'); $('btnContinue').focus({ preventScroll: true }); }
+  requestAnimationFrame(() => { light.classList.remove('on'); setTimeout(() => { if (!giftShow) $('giftShow').hidden = true; }, 480); });
+}
+// the code typed into the settings opens it as well (true: this was a try, the answer comes later)
+function giftFromSettings(text) {
+  if (giftBusy || giftOpening || giftShow || text.replace(/\s/g, '').length < 8) return false;
+  giftOpening = true; $('codeMsg').textContent = 'Einen Moment …';
+  GIFT.tryCode(text).catch((e) => { console.error('Geschenk', e); return 'error'; }).then((r) => {
+    if (r === 'ok') { $('codeInput').value = ''; $('codeMsg').textContent = ''; $('codeInput').blur(); if (G.overlay === 'settings') { showOverlay('menu'); unwrap({}); } else giftOpening = false; return; }
+    giftOpening = false; if (r === 'wrong') codeWrong(); else { SFX.pause(); $('codeMsg').textContent = giftHint(r); }
+  });
+  return true;
+}
+queueMicrotask(() => GIFT.ready.then(() => { giftLabel(); if (ms && reduced() && !$('ovMenu').hidden) menuSceneFrame(performance.now()); }));   // a still garden is drawn anew
+// the keys: the card has its own (Escape closes, Tab stays inside, Enter sends the form); while it opens there are none
+window.addEventListener('keydown', (e) => {
+  if (giftShow && !giftShow.covered) { e.stopImmediatePropagation(); e.preventDefault(); return; }
+  // the menu's Enter and Space start the game; on the parcel they belong to the parcel
+  if ((e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space') && [$('btnGift'), $('btnGarden')].includes(document.activeElement) && !splashCovers() && !giftCardOpen()) { e.stopImmediatePropagation(); return; }
+  if (!giftCardOpen() || splashCovers()) return;
+  e.stopImmediatePropagation();
+  if (e.code === 'Escape') { closeGift(); e.preventDefault(); return; }
+  if (e.code !== 'Tab') return;
+  const list = [giftInput, $('btnGiftClose'), $('btnGiftOpen')].filter((b) => !b.disabled), i = list.indexOf(document.activeElement);
+  list[(i + (e.shiftKey ? list.length - 1 : 1)) % list.length].focus(); e.preventDefault();
+}, true);
 // ---------- tapping the scene ----------
 function menuSceneTap(e) {
   if (!ms || !ms.bands) return;
@@ -6883,7 +7565,7 @@ function menuSceneTap(e) {
   const x = ((e.clientX - r.left) * k - ox) / s, y = ((e.clientY - r.top) * k - oy) / s, t = ms.lastT || 0, now = performance.now() / 1000;
   const pick = (who, text) => { ms.taps[who] = { at: now, text }; };
   const near = (cx, top, bot, half) => Math.abs(x - cx) < half && y > top && y < bot;
-  const say = (who) => { const l = GD_SAY[who]; return l[Math.floor(Math.random() * l.length)]; };
+  const say = (who) => { const l = GD_SAY[who], text = l[Math.floor(Math.random() * l.length)]; return ms.other && ms.other.say ? ms.other.say(text) : text; };
   if (near(ms.mimoX, GD.FRONT - 40, GD.FRONT + 6, 18)) { ms.mimoHop = now; pick('mimo', 'Piep!'); SFX.hup(); setTimeout(() => SFX.yay(), 250); return; }
   if (near(ms.dogX, (ms.dogY == null ? GD.FRONT + 4 : ms.dogY) - 30, (ms.dogY == null ? GD.FRONT + 4 : ms.dogY) + 2, 20)) { if (ms.dog) ms.dog.jump(1); pick('dog', 'Wuff!'); SFX.hup(); return; }
   if (near(GD.POST.x, GD.POST.y - 20, GD.POST.y + 4, 14)) { pick('gull', 'Kreisch!'); return; }
@@ -7102,8 +7784,10 @@ function renderSettings() {
   $('btnTouchMode').querySelector('em').textContent = buttonsMode() ? 'Knöpfe' : 'Daumen';
   $('touchModeTxt').textContent = buttonsMode() ? 'zwei feste Pfeile unten links' : 'links tippen und den Daumen schieben';
   $('runOffset').value = progress.runOffset || 0; $('runOffsetTxt').textContent = progress.runOffset ? progress.runOffset + ' ms, für Bluetooth-Kopfhörer' : 'aus, bei Bluetooth-Kopfhörern etwa 150 ms';
+  $('secGarden').hidden = $('btnGarden').hidden = !GIFT.isOpen(); set('btnGarden', true, progress.gift.winter ? 'Winter' : 'Sommer');
   renderFun();
 }
+$('btnGarden').addEventListener('click', () => { progress.gift = { ...progress.gift, winter: !progress.gift.winter }; saveProgress(); renderSettings(); SFX.ui(); });
 $('btnMusic').addEventListener('click', () => {
   progress.music = !progress.music; saveProgress(); renderSettings(); renderSoundBtn(); SFX.ui();
   if (progress.music) { Music.start(); Music.duck(!!G.overlay); } else Music.stop();
@@ -7125,7 +7809,7 @@ let resetArmed = false;
 $('btnReset').addEventListener('click', () => {
   if (!resetArmed) { resetArmed = true; $('btnReset').querySelector('em').textContent = 'Wirklich löschen?'; setTimeout(() => { resetArmed = false; $('btnReset').querySelector('em').textContent = 'Löschen'; }, 3000); return; }
   resetArmed = false;
-  Object.assign(progress, { unlocked: DEV ? LEVELS.length : 1, stars: {}, best: {}, owned: [], outfit: { ...DEFAULT_OUTFIT }, ghosts: {}, hidden: {}, assisted: {}, daily: null, sky: null, ach: {}, stats: { deaths: 0, pieps: 0, scares: 0 } });
+  Object.assign(progress, { unlocked: DEV ? LEVELS.length : 1, stars: {}, best: {}, owned: [], outfit: { ...DEFAULT_OUTFIT }, ghosts: {}, hidden: {}, assisted: {}, daily: null, sky: null, ach: {}, stats: { deaths: 0, pieps: 0, scares: 0 }, ext: {} });
   saveProgress(); $('btnReset').querySelector('em').textContent = 'Gelöscht'; SFX.hurt();
 });
 
@@ -7213,11 +7897,16 @@ function showWin() {
   $('winBest').textContent = fmtTime(progress.best[G.levelIndex]) + (progress.assisted[G.levelIndex] ? ' · mit Hilfe' : '');
   $('winNewBest').hidden = !G.newBest;
   if (G.newBest) SFX.best();
-  const m = MEDALS[G.levelIndex] || [0, 0, 0], order = ['gold', 'silver', 'bronze'], t = Math.round(G.levelTime * 10) / 10;
+  const m = medalsOf(G.levelIndex), order = ['gold', 'silver', 'bronze'], t = Math.round(G.levelTime * 10) / 10;
   $('winMedals').innerHTML = order.map((k, j) => '<span class="medal' + (t <= m[j] ? ' won' : '') + '"><i class="m-' + k + '"></i>' + MEDAL_NAMES[k] + ' ' + fmtTime(m[j]) + '</span>').join('');
   const bw = bossAfterLevel(G.levelIndex);
-  $('btnNext').textContent = bw > 0 && !bossBeatenBefore(bw) ? 'Zum Endgegner' : nextMain(G.levelIndex) != null ? 'Weiter' : 'Zum Ende';
-  $('btnReplay').hidden = G.rec.length < 6; $('btnWinMenu').hidden = false;
+  $('btnNext').textContent = bw > 0 && !bossBeatenBefore(bw) ? 'Zum Endgegner' : isExtSlot(G.levelIndex) ? 'Menü' : nextMain(G.levelIndex) != null ? 'Weiter' : 'Zum Ende';
+  $('btnReplay').hidden = G.rec.length < 6; $('btnWinMenu').hidden = isExtSlot(G.levelIndex);
+  // an extension level has more than three stars: the count takes the place of the tries
+  if (isExtSlot(G.levelIndex) && !progress.zen) {
+    $('winStars').hidden = true; $('winTries').nextElementSibling.textContent = 'Sterne';
+    $('winTries').textContent = G.starsGot + '/' + L.stars.length + (L.secrets.length ? ' · ◇ ' + L.secrets.filter((h) => h.got).length + '/' + L.secrets.length : '');
+  }
   showOverlay('win');
 }
 function showEnd() {
@@ -7252,18 +7941,19 @@ function overlayPrimary() {
   else if (G.overlay === 'win') nextLevel();
   else if (G.overlay === 'pause') togglePause();
   else if (G.overlay === 'end') { hideOverlays(); loadLevel(0); }
+  else if (G.overlay === 'ext') extStartChosen(true);
 }
 function overlayBack() {
   if (G.overlay === 'board') { if (boardFrom === 'run') openRunMenu(); else { buildLevelGrid(); showOverlay('levels'); } return; }
   if (G.overlay === 'levels') { levelsBack(); return; }
-  if (G.overlay === 'ach' || G.overlay === 'run') showOverlay('menu');
+  if (G.overlay === 'ach' || G.overlay === 'run' || G.overlay === 'ext') showOverlay('menu');
   else if (G.overlay === 'settings') showOverlay(navFrom);
   else if (G.overlay === 'shop') { shopSel = { ...progress.outfit }; showOverlay(navFrom); }
 }
 $('btnNext').addEventListener('click', nextLevel);
 $('btnAgain').addEventListener('click', () => { if (G.mode === 'sky') restartSky(); else if (G.mode === 'bonus') restartRun(); else if (G.mode === 'dash') restartDash(); else if (G.mode === 'boss') startBoss(G.bossW); else startLevel(G.levelIndex); });
 $('btnWinMenu').addEventListener('click', goMenu);
-$('btnReplay').addEventListener('click', () => { if (G.rec.length < 6) return; hideOverlays(); G.replayRec = G.rec; G.replayDone = G.levelTime; G.replayT = 0; G.state = 'replay'; G.p.mood = null; snapCamera(); floater(G.p.x + 11, G.p.y - 16, 'Wiederholung', P.toggleA); });
+$('btnReplay').addEventListener('click', () => { if (G.rec.length < 6) return; hideOverlays(); if (EXT) { G.p.hidden = false; G.camGoal = null; G.camZoom = 1; } G.replayRec = G.rec; G.replayDone = G.levelTime; G.replayT = 0; G.state = 'replay'; G.p.mood = null; snapCamera(); floater(G.p.x + 11, G.p.y - 16, 'Wiederholung', P.toggleA); });
 $('btnEndRestart').addEventListener('click', () => { hideOverlays(); loadLevel(0); });
 $('btnEndMenu').addEventListener('click', goMenu);
 for (const b of document.querySelectorAll('.card .btn')) b.addEventListener('click', () => SFX.ui());
@@ -7484,8 +8174,10 @@ function tryCodeInput() {
   const c = CODES.find((x) => x.code === v);
   if (!v) { $('codeMsg').textContent = 'Gib zuerst einen Code ein.'; return; }
   if (c) { applyCode(c); $('codeInput').value = ''; $('codeMsg').textContent = 'Richtig! ' + c.name + (progress.fun[c.id] ? ' ist an.' : ' ist aus.'); }
-  else { SFX.pause(); $('codeMsg').textContent = pick(['Leider nein.', 'Netter Versuch.', 'Mimo kratzt sich am Kopf.', 'Das war nichts. Lies das Rätsel nochmal.']); }
+  else if (!GIFT.isOpen() && giftFromSettings($('codeInput').value)) return;
+  else codeWrong();
 }
+function codeWrong() { SFX.pause(); $('codeMsg').textContent = pick(['Leider nein.', 'Netter Versuch.', 'Mimo kratzt sich am Kopf.', 'Das war nichts. Lies das Rätsel nochmal.']); }
 $('btnCode').addEventListener('click', tryCodeInput);
 $('codeInput').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); tryCodeInput(); } });
 $('codeInput').addEventListener('keyup', (e) => e.stopPropagation());
@@ -7574,13 +8266,14 @@ function ensureSky() {
 // cutscene layer: the 3D level sends small patches, this renders them
 const cineEl = $('cine'), cineSay = $('cineSay'), cineTitle = $('cineTitle');
 function onCine(c) {
+  if (c.bars === false) document.body.classList.remove('panorama');
   if ('bars' in c) cineEl.classList.toggle('bars', !!c.bars);
   if ('skip' in c) { const k = $('cineSkip'); k.classList.toggle('on', !!c.skip); k.textContent = isTouchDevice() ? 'Tippen zum Überspringen' : 'Leertaste zum Überspringen'; }
   if ('who' in c) {
     if (!c.who) cineSay.hidden = true;
     else {
       const first = cineSay.hidden || cineSay.dataset.full !== c.full;
-      cineSay.hidden = false; cineSay.classList.toggle('mimo', c.who === 'Mimo');
+      cineSay.hidden = false; cineSay.classList.toggle('mimo', c.who === 'Mimo'); cineSay.classList.toggle('top', !!c.top);
       cineSay.querySelector('b').textContent = c.who;
       cineSay.querySelector('.said').textContent = c.text; cineSay.querySelector('.rest').textContent = c.full.slice(c.text.length);
       if (first) { cineSay.dataset.full = c.full; cineSay.style.animation = 'none'; void cineSay.offsetWidth; cineSay.style.animation = ''; }
@@ -7613,7 +8306,7 @@ function skyHost() {
 async function startSky() {
   leaveBoss(); hideOverlays(); stopSky(); stopRun(); stopDash(); Rumble.level(0); releaseAll();
   G.L = null; G.bonus = null; G.mode = 'sky'; G.daily = false; G.state = 'play'; skyMusic = null;
-  hudLevel.textContent = 'Bonus · Himmelsinseln'; $('hudStats').hidden = false; hudTime.hidden = false; hudTries.hidden = true; chipStars.hidden = false;
+  setHudLevel('Bonus · Himmelsinseln'); $('hudStats').hidden = false; hudTime.hidden = false; hudTries.hidden = true; chipStars.hidden = false;
   hudStars.textContent = '0/' + SKY_STARS; hudTime.textContent = fmtTime(0);
   hintEl.textContent = 'Die Himmelsinseln werden geladen.';
   try { await ensureSky(); } catch (_) {
@@ -7851,19 +8544,485 @@ const worldApi = Object.freeze({
     wear: wearRewardHat },
 });
 for (const w of WORLD_MODS) for (const f of w.hooks.setup) f(worldApi);
+// ---------- Level extensions ----------
+// Registers the extension levels and hands their hooks a small API.
+// Hooks of window.MimoExt[id], all optional: init(L, api, {reason, def}) with reason load|restart|respawn|resume,
+// update(dt), drawBackground(ctx), draw(layer, ctx) with layer back|mid|front|over, drawTile(ctx, tile, tx, ty, x, y) -> true
+// when drawn, drawDoor(ctx, door) -> true when drawn, onDoor(door) -> true when it takes over (it then calls api.win()),
+// onCheckpoint(index, flag), onSecret(secret), placeName(flag) -> string, song() -> id, leave(), intro (false: no title card),
+// shape(L, def, api) while the map is read, settle(L) after init, onJump(p), onPlayerStep(p), stumble() -> true instead of a death,
+// frameRow(y) -> y of the camera, drawProps(ctx) behind the items, interest(x, y) -> what Mimo looks at while he stands.
+// def.motion: true gives Mimo the springy walk (MimoMotion).
+const extFailed = new Set();
+const BODY_KILL_INSET = 4;
+function extHooks(def) { const h = window.MimoExt && window.MimoExt[def.ext]; return h && typeof h === 'object' ? h : null; }
+// a broken hook is reported once and the game keeps running
+function extFail(name, e) { const key = name + ':' + (e && e.message); if (extFailed.has(key)) return; extFailed.add(key); console.error('Erweiterung: Fehler in ' + name, e); }
+function extCall(name, a, b, c, d) {
+  const f = EXT && EXT[name]; if (typeof f !== 'function') return undefined;
+  try { return f.call(EXT, a, b, c, d); } catch (e) { extFail(name, e); return undefined; }
+}
+function extTile(t, tx, ty, x, y) {
+  try { return EXT.drawTile(ctx, t, tx, ty, x, y) === true; } catch (e) { extFail('drawTile', e); return false; }
+}
+function extLeave() {
+  if (!EXT) return;
+  extCall('leave'); EXT = null; G.camGoal = null; G.camZoom = 1; G.puppet = null; input.skip = false; cineHide();
+}
+// bodies of the extension: it moves them (best in update()); each step records how far they went since the last one,
+// like the movers, so Mimo rides along
+function extStep(dt) {
+  extCall('update', dt);
+  for (const b of G.L.bodies) { b.dx = b.x - b.lx; b.dy = b.y - b.ly; b.prevY = b.ly; b.lx = b.x; b.ly = b.y; }
+}
+// solid bodies push Mimo out to the side or below, deadly ones hurt; standing on top is handled with the movers
+function extBodiesHit(p) {
+  for (const b of G.L.bodies) {
+    if (b.off) continue;
+    const i = b.deadly ? BODY_KILL_INSET : 0;
+    if (!(p.x + p.w - i > b.x && p.x + i < b.x + b.w && p.y + p.h - i > b.y && p.y + i < b.y + b.h)) continue;
+    if (b.deadly) { hurt(); return true; }
+    if (!b.solid || p.carried === b) continue;
+    const l = p.x + p.w - b.x, r = b.x + b.w - p.x, u = p.y + p.h - b.y, d = b.y + b.h - p.y, m = Math.min(l, r, u, d);
+    if (m === u) { p.y = b.y - p.h; if (p.vy > 0) p.vy = 0; p.grounded = true; p.carried = b; }
+    else if (m === d) { p.y = b.y + b.h; if (p.vy < 0) p.vy = 0; }
+    else if (m === l) { p.x = b.x - p.w; if (p.vx > 0) p.vx = 0; }
+    else { p.x = b.x + b.w; if (p.vx < 0) p.vx = 0; }
+  }
+  return false;
+}
+// cutscene: Mimo runs the normal physics with keys from the script instead of the player
+function puppetStep(dt) {
+  const q = G.puppet, keep = { left: input.left, right: input.right, down: input.down, jumpHeld: input.jumpHeld, jumpQueued: input.jumpQueued };
+  input.left = q.left; input.right = q.right; input.down = q.down;
+  input.jumpQueued = q.jump && !q.held; input.jumpHeld = q.jump; q.held = q.jump;
+  try { updatePlayer(dt); } finally { Object.assign(input, keep); }
+}
+function extSecrets(cx, cy) {
+  for (const h of G.L.secrets) {
+    if (h.got) continue;
+    const hx = h.x * T + T / 2, hy = h.y * T + T / 2;
+    if (Math.hypot(cx - hx, cy - hy) >= 24) continue;
+    h.got = true; unlock('secret'); SFX.key(); SFX.yay(); setMood('happy', 1);
+    burst(hx, hy, 20, [P.star, P.toggleA], 160, { grav: 200, rect: true }); ring(hx, hy, P.toggleA); floater(hx, hy - 12, 'Geheimstern!', P.toggleA);
+    extCall('onSecret', h);
+  }
+}
+// ---- save: progress.ext[id] = { v: level version, run: suspended run or null, data: free data of the extension } ----
+function extVersion(id) {
+  const def = Object.values(EXT_LEVELS).find((d) => d.ext === id);
+  return (def && def.version) || 0;
+}
+function extSave(id, patch) {
+  const cur = progress.ext[id] || { v: extVersion(id), run: null, data: {} };
+  progress.ext = { ...progress.ext, [id]: { ...cur, ...patch } };
+  saveProgress();
+}
+// every flag stores the run so far; after closing the page the menu offers to go on from there
+function extCheckpoint(f) {
+  const L = G.L, idx = L.checkpoints.indexOf(f), def = levelDef(G.levelIndex);
+  extCall('onCheckpoint', idx, f);
+  if (def.resume === false || progress.zen) return;
+  const place = String(extCall('placeName', f) || '').slice(0, 40);
+  extSave(def.ext, { run: { cp: idx, time: G.levelTime, rec: G.rec.slice(0, EXT_REC_MAX), stars: L.stars.filter((s) => s.got).map((s) => s.x + ',' + s.y), secrets: L.secrets.filter((h) => h.got).map((h) => h.x + ',' + h.y), place, at: Date.now() } });
+}
+function extRunClear() {
+  const def = levelDef(G.levelIndex), rec = progress.ext[def.ext];
+  if (rec && rec.run) extSave(def.ext, { run: null });
+}
+// back to the stored flag: clock, ghost recording and stars of the run continue, so the time still counts
+function extResume(def) {
+  const rec = progress.ext[def.ext], run = rec && rec.run, L = G.L;
+  const f = run && L.checkpoints[run.cp];
+  if (!f) return false;
+  for (const o of L.checkpoints) o.active = false;
+  f.active = true;
+  G.respawn = { x: f.x * T + (T - 22) / 2, y: (f.y + 1) * T - 26 };
+  G.p = makePlayer(G.respawn.x, G.respawn.y);
+  if (G.comp) { G.comp.x = G.p.x; G.comp.y = G.p.y - 10; }
+  const got = new Set(run.stars), gotSecret = new Set(run.secrets || []);
+  for (const s of L.stars) if (got.has(s.x + ',' + s.y)) s.got = true;
+  for (const h of L.secrets) if (gotSecret.has(h.x + ',' + h.y)) h.got = true;
+  G.starsGot = L.stars.filter((s) => s.got).length;
+  G.levelTime = run.time; G.rec = run.rec.slice(); G.recT = 0;
+  return true;
+}
+const extView = { w: 0, h: 0, hudPad: 0, safeL: 0, safeR: 0, dpr: 1, zoom: 1 };
+const extApi = {
+  T, STEP, EXT_BASE,
+  TILE: { EMPTY, SOLID, ONEWAY, THORN_UP, THORN_DOWN, TOG_A, TOG_B, CRUMBLE, LOCK, WIND_R, WIND_L, UPDRAFT, ICE, TTHORN, GLOW },
+  get G() { return G; }, get L() { return G.L; }, get p() { return G.p; }, get cam() { return G.cam; },
+  get time() { return G.time; }, get state() { return G.state; }, get slot() { return G.levelIndex; },
+  // one shared object, refreshed on each read (read many times per frame): read its fields right away, do not keep it as a snapshot
+  get view() { const v = extView; v.w = VIEW_W; v.h = VIEW_H; v.hudPad = HUD_PAD; v.safeL = SAFE_L; v.safeR = SAFE_R; v.dpr = Math.min(2, window.devicePixelRatio || 1); v.zoom = G.camZoom; return v; },
+  input,
+  get P() { return P; }, get W() { return W; },
+  // the extension sets world colours (ground, groundEdge, groundDot, skyTop ...) for the engine's own drawing
+  tint(colors) { W = { ...W, ...colors }; },
+  tileAt, isSolid, rr, hash, mixHex, reduced, isTouch: isTouchDevice,
+  draw: { ground: drawGround, oneway: drawOneway, thorns: drawThorns, hills: drawHills, mimo: drawMimo,
+    // Render the actual outfit, including accessories, into a separately lit layer.
+    mimoOn(surface, x, y, opts) {
+      const previous = ctx;
+      try { ctx = surface; drawMimo(x, y, opts); } finally { ctx = previous; }
+    }, door: drawDoor, secret: drawSecret },
+  fx: { burst, ring, floater, shake, dust: (n) => { if (G.p) dust(G.p, n); }, flash: (k) => { G.flash = k; } },
+  bubble, setMood, SFX,
+  // own sounds (respect the effects switch): voice({ type, f0, f1, slide, attack, hold, dur, vol, delay, lp }), noise({ hp | lp | bp, q, dur, vol, delay })
+  sound: { voice: (o) => { if (progress.sfx) voice(o); }, noise: (o) => { if (progress.sfx) noise(o); }, midi },
+  hurt, die,
+  retry() { G.attempts++; updateHud(); },
+  win() { if (!G.L || G.state === 'win' || G.state === 'dead') return; G.state = 'play'; G.puppet = null; onCine({ bars: false, skip: false }); win(); },
+  body: {
+    // a platform or obstacle of the extension: { x, y, w, h, solid, deadly } in world pixels; move it by setting x and y in update()
+    add(o) {
+      const L = G.L; if (!L) return null;
+      const b = { ext: true, x: o.x, y: o.y, w: o.w, h: o.h || 12, solid: !!o.solid, deadly: !!o.deadly, off: false, dx: 0, dy: 0, prevY: o.y, lx: o.x, ly: o.y, data: o.data || null };
+      L.bodies.push(b); L.movers.push(b);
+      return b;
+    },
+    remove(b) {
+      const L = G.L; if (!L) return;
+      L.bodies = L.bodies.filter((x) => x !== b); L.movers = L.movers.filter((x) => x !== b);
+      if (G.p && G.p.carried === b) G.p.carried = null;
+    },
+    list() { return G.L ? G.L.bodies.slice() : []; },
+  },
+  scene: {
+    // a cutscene: no player keys, the clock stands still, bars and the skip note show
+    begin(opts) {
+      if (!G.L || G.state !== 'play') return false;
+      const o = opts || {};
+      releaseAll(); G.state = 'cine'; G.stateT = 0; G.puppet = null;
+      onCine({ bars: o.bars !== false, skip: o.skip !== false });
+      return true;
+    },
+    end() {
+      if (G.state !== 'cine') return;
+      G.state = 'play'; G.stateT = 0; G.puppet = null; G.camGoal = null; input.jumpQueued = false; input.skip = false;
+      onCine({ bars: false, skip: false });
+    },
+    panorama(on) { document.body.classList.toggle('panorama', !!on); resize(); },
+    // scripted keys for Mimo while the scene runs: { left, right, jump, down } or null
+    keys(k) { G.puppet = k ? { left: !!k.left, right: !!k.right, down: !!k.down, jump: !!k.jump, held: G.puppet ? G.puppet.held : false } : null; },
+    // true once when the player asked to skip (jump, Enter or a tap)
+    takeSkip() { const s = input.skip || input.jumpQueued; input.skip = false; input.jumpQueued = false; return s; },
+    get active() { return G.state === 'cine'; },
+  },
+  camera: {
+    // look at a point in world pixels (centre of the view); speed like the normal camera (6), zoom >= 1
+    focus(x, y, opts) { const o = opts || {}; G.camGoal = { x, y, speed: o.speed || 6, zoom: Math.max(1, o.zoom || 1) }; },
+    follow() { G.camGoal = null; },
+    snap: snapCamera,
+  },
+  music: {
+    SONGS: Music.SONGS,
+    // a piece in the format of the songs in Music (bpm, beats, lead, pad, bass, scale, kits, form, sec ...)
+    add(id, def) { if (!def || !Array.isArray(def.form) || !def.sec) { console.error('Erweiterung: Musikstück ungültig', id); return; } Music.SONGS[id] = def; },
+    // call after song() would answer differently: crossfades to the new piece
+    update() { if (progress.music && Music.running && Music.song !== songForState()) Music.start(); },
+  },
+  store: {
+    get(id) { const r = progress.ext[id]; return r ? r.data : {}; },
+    set(id, patch) {
+      const cur = progress.ext[id] || { v: extVersion(id), run: null, data: {} }, data = { ...cur.data, ...patch };
+      if (JSON.stringify(data).length > EXT_DATA_MAX) { console.error('Erweiterung: zu viele Daten für ' + id); return false; }
+      extSave(id, { data }); return true;
+    },
+    run(id) { const r = progress.ext[id]; return r ? r.run : null; },
+  },
+  record() { const i = G.levelIndex; return { best: progress.best[i], stars: progress.stars[i] || 0, medal: medalFor(i, progress.best[i]) }; },
+};
+// a stored run names its flag by number (map order, row by row); flags added since version v (def.insertedFlags:
+// { before, chapter, x, y } in chapter tiles) must not count, or "Weiter ab" would go on from another place
+function extFlagIndex(def, v, cp) {
+  const added = new Set((def.insertedFlags || []).filter(i => v < i.before).map(i => {
+    const c = def.extData.chapters.find(k => k.id === i.chapter);
+    return (c.x0 + i.x) + ',' + (c.y0 + i.y);
+  }));
+  const old = [];
+  let n = 0;
+  def.map.forEach((row, y) => { for (let x = 0; x < row.length; x++) if (row[x] === 'f') { if (!added.has(x + ',' + y)) old.push(n); n++; } });
+  return old[cp] == null ? n + cp - old.length : old[cp];   // a flag the extension adds itself is not in the map: it always comes after the others
+}
+function registerExtLevel(def) {
+  const ok = def && typeof def.name === 'string' && typeof def.ext === 'string' && /^[a-z][a-z0-9_-]{0,23}$/.test(def.ext) && Number.isInteger(def.slot) && def.slot >= EXT_BASE
+    && Array.isArray(def.map) && def.map.length > 0 && def.map.every((r) => typeof r === 'string');
+  if (!ok) { console.error('Erweiterung: Level ungültig', def && def.name); return; }
+  EXT_LEVELS[def.slot] = def;
+  // a rebuilt level (new version) drops its old times, stars, ghost and suspended run
+  const v = def.version || 0, rec = progress.ext[def.ext];
+  const inserted = [...(def.insertedTiles || []), ...(def.insertedFlags || []), ...(def.movedStars || [])];
+  if (inserted.length && rec && rec.v < v && rec.v >= Math.min(...inserted.map(i => i.before)) - 1) {
+    // Migrate coordinates in travel order, using the new chapter offsets after each insertion.
+    const shifts = (def.insertedTiles || []).filter(i => rec.v < i.before).map(i => ({
+      start: def.extData.chapters.find(c => c.id === i.chapter).x0 + i.at, width: i.width,
+    }));
+    const shiftX = x => shifts.reduce((p, i) => p >= i.start ? p + i.width : p, x);
+    const place = ([id, x, y]) => { const c = def.extData.chapters.find(k => k.id === id); return (c.x0 + x) + ',' + (c.y0 + y); };
+    const moved = new Map((def.movedStars || []).filter(i => rec.v < i.before).map(i => [place(i.from), place(i.to)]));
+    const move = key => {
+      const [x,y] = key.split(','), now = shiftX(Number(x)) + ',' + y;
+      return moved.get(now) || now;
+    };
+    const shiftTrack = track => track.map((n,i) => i % 3 === 0 ? shiftX(n / T) * T : n);
+    const r = rec.run;
+    const run = r ? { ...r, cp: extFlagIndex(def, rec.v, r.cp), stars: r.stars.map(move), secrets: (r.secrets || []).map(move), rec: shiftTrack(r.rec) } : null;
+    if (progress.ghosts[def.slot]) progress.ghosts[def.slot] = shiftTrack(progress.ghosts[def.slot]);
+    extSave(def.ext, { v, run });
+  } else if (!rec || rec.v !== v) {
+    for (const k of ['best', 'stars', 'ghosts', 'assisted']) { const o = { ...progress[k] }; delete o[def.slot]; progress[k] = o; }
+    extSave(def.ext, { v, run: null });
+  }
+  extMenuTile(def);
+}
+const EXT_ICON = 'M4 20V10.5L12 4l8 6.5V20 M9.5 20v-5.5h5V20';
+function extMenuTile(def) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'tile wide ext'; b.dataset.slot = String(def.slot); document.querySelector('#ovMenu .tiles').classList.add('five');
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="tw"><b></b><small></small></span><span class="badge"></span>';
+  b.querySelector('path').setAttribute('d', (def.menu && def.menu.icon) || EXT_ICON);
+  b.querySelector('b').textContent = def.name;
+  b.querySelector('.badge').textContent = (def.menu && def.menu.badge) || 'Neu';
+  b.addEventListener('click', () => { audio(); SFX.ui(); openExtLevel(def.slot); });
+  // first in the menu's tile row (the 3D islands no longer have a tile of their own there)
+  $('btnLevels').parentElement.prepend(b);
+}
+function extRenderTiles() {
+  for (const b of document.querySelectorAll('.tile.ext')) {
+    const slot = Number(b.dataset.slot), def = EXT_LEVELS[slot]; if (!def) continue;
+    const best = progress.best[slot], medal = medalFor(slot, best), rec = progress.ext[def.ext], run = rec && rec.run;
+    const parts = [];
+    if (run) parts.push('Zwischenstand: ' + (run.place || 'unterwegs'));
+    parts.push(best != null ? 'Bestzeit ' + fmtTime(best) + (medal ? ' · ' + MEDAL_NAMES[medal] : '') : (def.menu && def.menu.sub) || 'Bonuslevel');
+    if (progress.stars[slot]) parts.push('★ ' + progress.stars[slot]);
+    b.querySelector('small').textContent = parts.join(' · ');
+  }
+}
+let extChosen = null;
+function openExtLevel(slot) {
+  const def = EXT_LEVELS[slot]; if (!def) return;
+  const rec = progress.ext[def.ext], run = rec && rec.run;
+  if (!run || def.resume === false || progress.zen) { startExtLevel(slot, false); return; }
+  extChosen = slot;
+  $('extTitle').textContent = def.name;
+  $('extText').textContent = 'Zuletzt gespeichert: ' + (run.place || 'unterwegs') + ' · ' + fmtTime(run.time) + ' · ★ ' + run.stars.length;
+  $('btnExtResume').textContent = run.place ? 'Weiter ab ' + run.place : 'Weiterspielen';
+  showOverlay('ext');
+}
+function startExtLevel(slot, resume) { if (!EXT_LEVELS[slot]) return; hideOverlays(); loadLevel(slot, false, { resume: !!resume }); G.daily = false; updateHud(); }
+function extStartChosen(resume) { if (extChosen != null) startExtLevel(extChosen, resume); }
+$('btnExtResume').addEventListener('click', () => extStartChosen(true));
+$('btnExtFresh').addEventListener('click', () => extStartChosen(false));
+$('btnExtBack').addEventListener('click', () => showOverlay('menu'));
+async function loadExtensions() {
+  for (const dir of EXT_DIRS) {
+    try {
+      await loadScript(dir + '/manifest.js');
+      const own = window.MimoExt && window.MimoExt.manifest && window.MimoExt.manifest[dir], gift = window.MimoGift;
+      for (const f of own || (gift && gift.files ? [...gift.files, ...(gift.devFiles || [])] : [])) await loadScript(dir + '/' + f);
+    } catch (e) { console.error('Erweiterung ' + dir + ' konnte nicht geladen werden', e); }
+  }
+  registerExtLevels();
+}
+function registerExtLevels() {
+  for (const def of (window.MimoExt && window.MimoExt.levels) || []) if (!EXT_LEVELS[def.slot]) registerExtLevel(def);
+  extRenderTiles();
+}
+
+// ---------- Gift: extra content behind a code ----------
+// The content lies in extra/ as encrypted files. Nothing of it is loaded, cached or mentioned before the right code was
+// entered. The code opens the lock in extra/index.json (PBKDF2), the lock holds the key of the files (AES-GCM). That key is
+// kept on the device, so the code is needed once; the files are kept encrypted in a cache of their own, which outlives
+// updates of the game. They are unpacked in memory: scripts run from their text, everything else goes out through
+// window.MimoExt.pack ({ url, text, script }), so no request of the content ever leaves the page.
+const GIFT_V = '';   // the version of extra/ this build belongs to (tools/build.mjs)
+const GIFT_DIR = 'extra/', GIFT_CACHE = 'gift-v1', GIFT_KEY = DEV ? 'mimo-gift-dev' : 'mimo-gift';
+const GIFT_STALL = 20000;   // ms without a single byte, then the download counts as broken off
+const GIFT_SLICE = 12;      // ms of running scripts before the page may draw again
+const GIFT = (() => {
+  const subtle = () => window.crypto && window.crypto.subtle;
+  const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+  const b64 = (u8) => btoa(String.fromCharCode(...u8));
+  const clean = (text) => String(text == null ? '' : text).normalize('NFKC').toUpperCase().replace(/[^\p{L}\p{N}]/gu, '');
+  const listeners = new Set(), memory = new Map(), unpacked = new Map(), where = new Map();
+  let key = null, index = null, mounted = false, busy = null, detail = '';
+  const fail = (kind, why) => Object.assign(new Error(why || kind), { gift: kind });
+  const say = (k) => { for (const f of listeners) { try { f(k); } catch (e) { console.error('Geschenk: Fortschritt', e); } } };
+
+  // ---- the key on this device ----
+  function stored() { try { return localStorage.getItem(GIFT_KEY) || ''; } catch (_) { return ''; } }
+  function store(v) { try { if (v) localStorage.setItem(GIFT_KEY, v); else localStorage.removeItem(GIFT_KEY); return true; } catch (_) { return false; } }
+  let open = !!stored();
+
+  // ---- files: memory, then the own cache, then the network ----
+  const box = async () => { try { return window.caches ? await caches.open(GIFT_CACHE) : null; } catch (_) { return null; } };
+  const slot = (name) => GIFT_CACHE + '/' + name;   // not the real address, so the game's service worker never answers with it
+  async function cached(name) {
+    const c = await box(); if (!c) return null;
+    try { const r = await c.match(slot(name)); return r ? new Uint8Array(await r.arrayBuffer()) : null; } catch (_) { return null; }
+  }
+  // true when it is kept for good; a full or missing storage only means that the files are loaded again next time
+  async function keep(name, data) {
+    const c = await box();
+    try { if (!c) throw fail('storage', 'kein Speicher'); await c.put(slot(name), new Response(data)); return true; } catch (e) { detail = 'storage'; memory.set(name, data); return false; }
+  }
+  async function download(name, onBytes) {
+    const stop = new AbortController(); let timer = 0;
+    const alive = () => { clearTimeout(timer); timer = setTimeout(() => stop.abort(), GIFT_STALL); };
+    try {
+      alive();
+      const res = await fetch(GIFT_DIR + name, { cache: 'no-store', signal: stop.signal });
+      if (!res.ok) throw fail('error', name + ': HTTP ' + res.status);
+      if (!res.body || !res.body.getReader) return new Uint8Array(await res.arrayBuffer());
+      const rd = res.body.getReader(), got = []; let n = 0;
+      for (;;) { const { done, value } = await rd.read(); if (done) break; alive(); got.push(value); n += value.length; if (onBytes) onBytes(n); }
+      const out = new Uint8Array(n); let at = 0; for (const g of got) { out.set(g, at); at += g.length; }
+      return out;
+    } catch (e) { throw e.gift ? e : fail('offline', e.message); } finally { clearTimeout(timer); }
+  }
+  async function part(p, onBytes) {
+    const have = memory.get(p.f) || await cached(p.f);
+    if (have && have.length === p.n) return have;
+    const data = await download(p.f, onBytes);
+    if (data.length !== p.n) throw fail('offline', p.f + ' unvollständig');
+    await keep(p.f, data);
+    return data;
+  }
+  async function latest() {
+    let j; const raw = await download('index.json');
+    try { j = JSON.parse(new TextDecoder().decode(raw)); } catch (_) { j = null; }
+    if (!j || !Array.isArray(j.parts) || !j.lock || !j.kdf) throw fail('error', 'index.json');
+    return j;
+  }
+
+  // ---- unlocking ----
+  const aes = (raw) => subtle().importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  const decrypt = async (k, data) => new Uint8Array(await subtle().decrypt({ name: 'AES-GCM', iv: data.subarray(0, 12) }, k, data.subarray(12)));
+  async function keyFromCode(code, j) {
+    const base = await subtle().importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits']);
+    const bits = await subtle().deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(j.kdf.salt), iterations: j.kdf.rounds }, base, 256);
+    try { return await decrypt(await aes(new Uint8Array(bits)), bytes(j.lock)); } catch (_) { throw fail('wrong'); }
+  }
+  const inflate = (u8) => new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip')));
+  // a part: 4 bytes length, the list of its files as JSON { run: [names], files: { name: [start, length] } }, the files,
+  // each of them compressed on its own
+  function unpack(p) {
+    if (!unpacked.has(p.f)) unpacked.set(p.f, (async () => {
+      let raw;
+      try { raw = await decrypt(key, await part(p)); }
+      catch (e) {
+        if (e.gift) throw e;
+        const c = await box(); if (c) await c.delete(slot(p.f));   // damaged in the cache: once more from the network
+        memory.delete(p.f); raw = await decrypt(key, await part(p));
+      }
+      const n = new DataView(raw.buffer, raw.byteOffset).getUint32(0), list = JSON.parse(new TextDecoder().decode(raw.subarray(4, 4 + n)));
+      return { list, data: raw.subarray(4 + n) };
+    })().catch((e) => { unpacked.delete(p.f); throw e; }));
+    return unpacked.get(p.f);
+  }
+  async function file(name) {
+    const p = where.get(name); if (!p) return null;
+    const { list, data } = await unpack(p), at = list.files[name];
+    return inflate(data.subarray(at[0], at[0] + at[1]));
+  }
+  function run(code) { const s = document.createElement('script'); s.textContent = code; document.head.appendChild(s); s.remove(); }
+  const MIME = { svg: 'image/svg+xml', js: 'text/javascript', png: 'image/png', mp3: 'audio/mpeg' };
+  const pack = {
+    has: (name) => where.has(name),
+    text: async (name) => { const r = await file(name); return r ? r.text() : null; },
+    // an address for a picture: the one who asked gives it back with URL.revokeObjectURL once it has loaded
+    url: async (name) => { const r = await file(name); return r ? URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: MIME[name.split('.').pop()] || '' })) : null; },
+    script: async (name) => { const code = await pack.text(name); if (code == null) throw new Error(name); run(code); },
+  };
+  async function mount(j) {
+    index = j; where.clear();
+    // which part a file lies in is part of the first (encrypted) list
+    const first = await unpack(j.parts[0]);
+    for (const [name, i] of Object.entries(first.list.where)) where.set(name, j.parts[i]);
+    window.MimoExt = window.MimoExt || {}; window.MimoExt.pack = pack;
+    const texts = await Promise.all(first.list.run.map(pack.text));
+    let t = performance.now();
+    for (const code of texts) { run(code); if (performance.now() - t > GIFT_SLICE) { await new Promise((r) => setTimeout(r)); t = performance.now(); } }
+    unpacked.delete(j.parts[0].f);
+    registerExtLevels();
+    mounted = true;
+  }
+  // ---- the ways in ----
+  function remember() { if (progress.gift) { progress.gift = { ...progress.gift, open: true }; saveProgress(); } }
+  async function openWith(text) {
+    const code = clean(text); detail = '';
+    if (!code) return 'wrong';
+    if (DEV) {   // the contents are there already, as plain files
+      await extReady; const probe = window.MimoGift && window.MimoGift.probe;
+      if (probe ? !probe(text) : code === 'FALSCH') return 'wrong';
+      open = true; store('1'); remember(); say(1); return 'ok';
+    }
+    if (mounted) { await keyFromCode(code, index); return 'ok'; }
+    if (!subtle() || !window.DecompressionStream) { detail = 'browser'; return 'error'; }
+    const j = await latest(), raw = await keyFromCode(code, j), all = j.parts.reduce((a, p) => a + p.n, 0);
+    key = await aes(raw); say(0);
+    let done = 0;
+    for (const p of j.parts) { await part(p, (n) => say(Math.min(1, (done + n) / all))); done += p.n; say(done / all); }
+    await keep('index.json', new TextEncoder().encode(JSON.stringify(j)));
+    await mount(j);
+    open = true; if (!store(b64(raw))) detail = 'storage';
+    remember();
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    say(1);
+    return 'ok';
+  }
+  function tryCode(text) {
+    if (busy) return busy;
+    busy = ready.catch(() => {}).then(() => openWith(text)).catch((e) => {
+      if (e && e.gift === 'wrong') return 'wrong';
+      detail = detail || String((e && e.message) || e);
+      if (e && e.gift === 'offline') return 'offline';
+      console.error('Geschenk konnte nicht geöffnet werden', e); return 'error';
+    }).finally(() => { busy = null; });
+    return busy;
+  }
+  // a newer version is fetched behind the game and used from the next start on; the running one keeps its files until then
+  async function refresh(have) {
+    const j = await latest(); if (have && j.v === have.v) return;
+    for (const p of j.parts) await part(p);
+    await keep('index.json', new TextEncoder().encode(JSON.stringify(j)));
+  }
+  async function tidy(j) {
+    const c = await box(); if (!c) return;
+    const want = new Set([...j.parts.map((p) => p.f), 'index.json']);
+    for (const r of await c.keys()) if (!want.has(r.url.split('/').pop())) await c.delete(r);
+  }
+  async function start() {
+    if (!open || !subtle() || !window.DecompressionStream) return false;
+    const raw = bytes(stored()), kept = await cached('index.json');
+    let j = kept ? JSON.parse(new TextDecoder().decode(kept)) : null;
+    if (!j) { j = await latest(); await keep('index.json', new TextEncoder().encode(JSON.stringify(j))); }
+    key = await aes(raw);
+    try { await decrypt(key, bytes(j.check)); } catch (_) { open = false; store(''); throw fail('error', 'der Schlüssel passt nicht mehr'); }
+    await mount(j);
+    // what is missing (the device tidied up, or a new version) comes in the background
+    (kept && j.v !== GIFT_V ? refresh(j) : tidy(j).then(async () => { for (const p of j.parts) await part(p); })).catch(() => { /* next start */ });
+    return true;
+  }
+  const ready = DEV ? Promise.resolve() : start().catch((e) => { if (e && e.gift !== 'offline') console.error('Geschenk', e); return false; });
+  return { tryCode, isOpen: () => open, ready, onProgress(fn) { listeners.add(fn); return () => listeners.delete(fn); }, get detail() { return detail; } };
+})();
+const extReady = DEV ? loadExtensions().catch((e) => console.error('Erweiterungen', e)) : GIFT.ready;
 
 // Boot (keeps the current level across live updates of this page)
 function boot(data) {
   const d = data || {};
   if (typeof d.levelIndex === 'number' && d.levelIndex >= 0 && d.levelIndex < LEVELS.length) {
     hideSplash(); hideOverlays(); loadLevel(d.levelIndex); G.attempts = d.attempts || 1; updateHud();
-  } else { hudLevel.textContent = 'Hauptmenü'; showOverlay('menu'); startSplash(); }
+  } else { setHudLevel('Hauptmenü'); showOverlay('menu'); startSplash(); }
 }
 if (window.claude && window.claude.hot && window.claude.hot.snapshot) {
   window.claude.hot.snapshot(() => (G.L && !G.overlay ? { levelIndex: G.levelIndex, attempts: G.attempts } : {}));
 }
-if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot); else boot(window.claude && window.claude.hot ? window.claude.hot.data : null);
-window.__mimo = { startRoom, closeRoom, roomNews: maybeShowRoomNews, drawRoomTeaser, appIcon: { prepare: appIconPrepare, draw: drawAppIcon }, startSky, sim: { hold(on) { simHold = !!on; }, step(n) { for (let i = 0; i < n; i++) update(STEP); }, STEP }, startBoss, BOSSES, boss: () => G.boss, aud: () => ({ ac, masterGain, Music, audioStuck, btn: btnUnlock.textContent }), piep, bubble, unlock, startGag, CODES, ACHIEVEMENTS, progress, G, LEVELS, MEDALS, WORLDS, MAIN, COSTUMES, worldApi, song: () => songForState(), mainOpen, levelOpen, continueLevel, nextMain, input, load: (i) => { hideOverlays(); loadLevel(i); }, setKey, startBonus, startDash, restartDash, openRunMenu, ph: (tx, ty) => (G.time / TT_PERIOD + (G.L.tgroup.get(tx + ',' + ty) || 0)) % 1, audioState: () => ({ state: ac && ac.state, music: musGain && musGain.gain.value, master: masterGain && masterGain.gain.value, running: Music.running, musicOn: progress.music, sfxOn: progress.sfx }),
+const bootNow = () => { if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot); else boot(window.claude && window.claude.hot ? window.claude.hot.data : null); };
+// the dev build waits for its level extensions, so their menu tiles are there from the start
+if (DEV) extReady.then(bootNow); else bootNow();
+window.__mimo = { GIFT, extReady, EXT_LEVELS, extApi, startExtLevel, openExtLevel, render: () => render(), startRoom, closeRoom, roomNews: maybeShowRoomNews, drawRoomTeaser, appIcon: { prepare: appIconPrepare, draw: drawAppIcon }, startSky, sim: { hold(on) { simHold = !!on; }, step(n) { for (let i = 0; i < n; i++) update(STEP); }, STEP }, startBoss, BOSSES, boss: () => G.boss, aud: () => ({ ac, masterGain, Music, audioStuck, btn: btnUnlock.textContent }), piep, bubble, unlock, startGag, CODES, ACHIEVEMENTS, progress, G, LEVELS, MEDALS, WORLDS, MAIN, COSTUMES, worldApi, song: () => songForState(), mainOpen, levelOpen, continueLevel, nextMain, input, load: (i) => { hideOverlays(); loadLevel(i); }, setKey, startBonus, startDash, restartDash, openRunMenu, ph: (tx, ty) => (G.time / TT_PERIOD + (G.L.tgroup.get(tx + ',' + ty) || 0)) % 1, audioState: () => ({ state: ac && ac.state, music: musGain && musGain.gain.value, master: masterGain && masterGain.gain.value, running: Music.running, musicOn: progress.music, sfxOn: progress.sfx }),
   meter: (ms) => new Promise((res) => { if (!ac) return res(null); const an = ac.createAnalyser(); an.fftSize = 2048; masterGain.connect(an); const buf = new Float32Array(an.fftSize); let peak = 0; const t0 = performance.now(); const tick = () => { an.getFloatTimeDomainData(buf); for (const v of buf) peak = Math.max(peak, Math.abs(v)); if (performance.now() - t0 < ms) requestAnimationFrame(tick); else { masterGain.disconnect(an); res(peak); } }; tick(); }) };
 })();
 </script>

@@ -96,8 +96,10 @@
     c.fillStyle = '#EDBE84'; c.beginPath(); c.ellipse(0, -1.1, 4.0, 1.0, 0, Math.PI, TAU); c.fill(); c.stroke();
     c.restore();
   }
-  function balloon(c, x, y, wob, r) {
+  // look: { fill, ink } of the other garden's ball (A.other.ball), without a knot
+  function balloon(c, x, y, wob, r, look) {
     r = r || 3.3;
+    if (look) { c.save(); c.translate(x, y - 1 - r); c.fillStyle = look.fill; c.strokeStyle = look.ink; c.lineWidth = 0.5; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill(); c.stroke(); c.restore(); return; }
     c.save(); c.translate(x, y);
     c.fillStyle = '#3E87B5'; c.beginPath(); c.moveTo(-0.6, 0); c.lineTo(0, -1); c.lineTo(0.6, 0); c.closePath(); c.fill();
     c.translate(0, -1 - r); c.scale(1 + wob * 0.12, 1 - wob * 0.12);
@@ -434,14 +436,14 @@
       c.fillStyle = '#F2A35C'; c.strokeStyle = '#B5703A'; c.lineWidth = 0.5;
       c.beginPath(); c.moveTo(B.x - 6, B.y - 9); c.lineTo(B.x + 6, B.y - 9); c.lineTo(B.x + 4.8, B.y); c.lineTo(B.x - 4.8, B.y); c.closePath(); c.fill(); c.stroke();
       c.fillStyle = A.pal.water; c.beginPath(); c.ellipse(B.x, B.y - 9, 6, 1.3, 0, 0, TAU); c.fill();
-      for (const [dx, col, hide] of [[-3, '#F59AAE', false], [0.6, '#FFD36E', false], [3.4, '#7FC7EE', out]]) { if (hide) continue; c.fillStyle = col; c.beginPath(); c.arc(B.x + dx, B.y - 10, 1.9, Math.PI, TAU); c.fill(); }
+      for (const [dx, col, hide] of [[-3, '#F59AAE', false], [0.6, '#FFD36E', false], [3.4, '#7FC7EE', out]]) { if (hide) continue; c.fillStyle = A.other && A.other.ball ? A.other.ball.fill : col; c.beginPath(); c.arc(B.x + dx, B.y - 10, 1.9, Math.PI, TAU); c.fill(); }
       c.restore();
     },
     after(c, k, t, A) {
       const pal = A.pal;
       if (k.who === 'kid' && G.inn(t, WB.out - 0.15, WB.rel)) { // the water bomb in his hand, wobbling and dripping
         const r = handAt(A, k, 'r'), q = seg(t, WB.out - 0.15, WB.out + 0.1), x = lerp(BUCKET.x + 3.4, r[0], q), y = lerp(BUCKET.y - 9, r[1], q);
-        balloon(c, x, y, Math.sin(t * 9) * (G.inn(t, WB.wind[0], WB.rel) ? 1 : 0.6), 3.2);
+        balloon(c, x, y, Math.sin(t * 9) * (G.inn(t, WB.wind[0], WB.rel) ? 1 : 0.6), 3.2, A.other && A.other.ball);
         if (t < 108.6) { c.fillStyle = pal.water; for (let i = 0; i < 2; i++) { const qq = (t * 1.6 + i * 0.5) % 1; c.globalAlpha = 1 - qq; c.beginPath(); c.arc(x + (i ? 1 : -1), y + 1 + qq * 10, 0.7, 0, TAU); c.fill(); } c.globalAlpha = 1; }
       }
       if (k.who === 'kid') notes(c, headAt(A, k)[0] + 1, headAt(A, k)[1] + 2, t, 115.3, 118.9, A.now, pal);
@@ -451,7 +453,7 @@
       const K = A.who('kid'), F = A.who('filmer');
       if (G.inn(t, WB.rel, WB.hit) && K && F && K.p && F.p) { // the water bomb in an arc, wobbling
         const a = [K.x + 8, K.y - 26], b = headAt(A, F), k = seg(t, WB.rel, WB.hit), x = a[0] + (b[0] - 1 - a[0]) * k, y = a[1] + (b[1] - 4 - a[1]) * k - Math.sin(k * Math.PI) * 20;
-        balloon(c, x, y + 4, Math.sin(t * 30), 3.2);
+        balloon(c, x, y + 4, Math.sin(t * 30), 3.2, A.other && A.other.ball);
       }
       if (G.inn(t, WB.hit, WB.hit + 0.7) && F && F.p) { // the splash
         const b = headAt(A, F), k = seg(t, WB.hit, WB.hit + 0.7); c.fillStyle = A.pal.water; c.globalAlpha = 1 - k;

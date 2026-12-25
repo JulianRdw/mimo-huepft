@@ -21,7 +21,9 @@
   // ---- the flower bed by the fence (between Mimo and Ulrike): where the butterfly rests and the bee buzzes ----
   const BED = { x0: 262, x1: 294, y: 141 };
   const REST = [279, 133];   // the butterfly sitting on the middle flower
+  // (the other garden, A.other, brings its own bed and its own visitor instead of the butterfly)
   function drawBed(c, A) {
+    if (A.other && A.other.bed) { A.other.bed(c, BED, A); return; }
     const pal = A.pal;
     c.fillStyle = pal.lawnLow; c.beginPath(); c.ellipse((BED.x0 + BED.x1) / 2, BED.y + 1, (BED.x1 - BED.x0) / 2 + 3, 2.6, 0, 0, TAU); c.fill();
     c.strokeStyle = pal.leaf2; c.lineWidth = 0.7; c.lineCap = 'round';
@@ -150,9 +152,10 @@
       // crumbs by the table, for the sparrow
       c.fillStyle = A.pal.wood; for (const [x, y] of [[204, 190], [209, 191.5], [214, 190.5]]) { c.beginPath(); c.arc(x, y, 0.55, 0, TAU); c.fill(); }
       drawSparrow(c, sparrow(t), A.now);
-      drawButterfly(c, butterfly2(t), A.now, ['#F59AAE', '#F8C0CC']);
+      if (!A.other) drawButterfly(c, butterfly2(t), A.now, ['#F59AAE', '#F8C0CC']);
     },
     front(c, t, A) {
+      if (A.other) { const b = butterfly1(t, A), a = clamp01((b.y - UP - 6) / 16); if (a > 0 && A.other.visitor) A.other.visitor(c, b, A.now, a); return; }
       drawBee(c, t, A.now);
       drawButterfly(c, butterfly1(t, A), A.now, ['#FFD36E', '#FFE7A8']);
       drawLeaves(c, t, A);
@@ -173,7 +176,7 @@
     figure(k, t, A) { return k.who === 'kid' && G.inn(t, 2.6, 6) ? { look: butterfly1(t, A).x - k.x } : null; },
     dog(t) { return G.inn(t, 0, 5.4) ? { pose: 'lie', lookAt: null } : null; },
     after(c, k, t, A) { // a drop of sweat on Ole's brow
-      if (k.who !== 'redbeard' || !G.inn(t, 1.8, 3.0)) return;
+      if (k.who !== 'redbeard' || !G.inn(t, 1.8, 3.0) || A.other) return;
       const h = A.head(k), u = (t - 1.8) / 1.2;
       c.fillStyle = A.pal.water; c.globalAlpha = u < 0.8 ? 1 : (1 - u) / 0.2;
       c.beginPath(); c.ellipse(h[0] + 7, h[1] - 6 + u * 6, 0.9, 1.3, 0, 0, TAU); c.fill(); c.globalAlpha = 1;

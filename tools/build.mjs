@@ -2,6 +2,9 @@
 // Source of truth is src/: the same page that runs as the claude.ai artifact.
 // The app build swaps the artifact head for an app head, loads Three.js from vendor/ (works offline)
 // and adds a service worker that keeps every file on the phone.
+//   node tools/build.mjs [--out docs] [--extra <dir>]
+// --extra: ready-made files for extra/, which the game loads later on its own; they never enter the service worker's list.
+// Without it the extra/ of the last build stays as it is.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -10,7 +13,9 @@ import { releaseWorldFiles } from './levels-lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src');
-const OUT = path.join(ROOT, 'docs');
+const option = (name) => { const i = process.argv.indexOf('--' + name); return i < 0 ? null : path.resolve(process.argv[i + 1]); };
+const OUT = option('out') || path.join(ROOT, 'docs');
+const EXTRA = option('extra');
 // the Sternenbahn files only ship while the game has it switched on (const STARWAY in src/index.html)
 const STARWAY_ON = /const STARWAY = true;/.test(fs.readFileSync(path.join(SRC, 'index.html'), 'utf8'));
 // the world files (src/worlds/, worlds 4 and up) are part of the main game: every build ships them, in the order of
@@ -98,13 +103,14 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 </script>
 `;
 
-function buildPage() {
+function buildPage(extraVersion) {
   let html = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
   // the artifact page starts with the skeleton the artifact service wraps around it; the app gets its own head
   html = replaceOnce(html, '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">',
     '<!doctype html><html lang="de"><head>' + APP_HEAD, 'artifact head');
   html = replaceOnce(html, THREE_CDN, "'vendor/three.min.js'", 'Three.js address');
   html = replaceOnce(html, '</body></html>', SW_REGISTER + '</body></html>', 'page end');
+  html = replaceOnce(html, "const GIFT_V = '';", "const GIFT_V = '" + extraVersion + "';", 'version of extra/');
   for (const f of RELEASE.held) html = replaceOnce(html, '<script src="' + f + '"></script>\n', '', f + ' script line');
   return html;
 }
@@ -178,11 +184,21 @@ function copy(rel, from) {
   fs.copyFileSync(from, dest);
 }
 
+// index.json names the parts; anything else in the folder is not copied
+function readExtra(dir) {
+  const list = path.join(dir, 'index.json');
+  if (!fs.existsSync(list)) { if (EXTRA) throw new Error('build: missing ' + list); return { version: '', files: [] }; }
+  const j = JSON.parse(fs.readFileSync(list, 'utf8'));
+  return { version: j.v, files: ['index.json', ...j.parts.map((p) => p.f)].map((f) => [f, fs.readFileSync(path.join(dir, f))]) };
+}
+
 function main() {
   for (const icon of ICONS) if (!fs.existsSync(path.join(ROOT, icon))) throw new Error('build: missing ' + icon + ' (run tools/icons.mjs first)');
+  const extra = readExtra(EXTRA || path.join(OUT, 'extra'));
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
-  const page = buildPage();
+  for (const [f, data] of extra.files) { fs.mkdirSync(path.join(OUT, 'extra'), { recursive: true }); fs.writeFileSync(path.join(OUT, 'extra', f), data); }
+  const page = buildPage(extra.version);
   fs.writeFileSync(path.join(OUT, 'index.html'), page);
   for (const m of MODULES) copy(m, path.join(SRC, m));
   fs.writeFileSync(path.join(OUT, ROOM_PAGE), buildRoomPage());
@@ -196,7 +212,7 @@ function main() {
   for (const f of files) hash.update(f).update(fs.readFileSync(path.join(OUT, f)));
   const version = hash.digest('hex').slice(0, 12);
   fs.writeFileSync(path.join(OUT, 'sw.js'), serviceWorker(version, files));
-  console.log('built docs/ · version ' + version + ' · ' + files.length + ' files' + (RELEASE.held.length ? ' · ' + RELEASE.held.length + ' files of unreleased worlds left out' : ''));
+  console.log('built docs/ · version ' + version + ' · ' + files.length + ' files' + (RELEASE.held.length ? ' · ' + RELEASE.held.length + ' files of unreleased worlds left out' : '') + (extra.version ? ' · extra ' + extra.version : ''));
 }
 
 main();
